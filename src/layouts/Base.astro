@@ -1,7 +1,7 @@
 ---
 import '@fontsource/poppins/latin-400.css'; import '@fontsource/poppins/latin-500.css'; import '@fontsource/work-sans/latin-400.css'; import '@fontsource/work-sans/latin-500.css';
 import '../styles/global.css';
-import { site, nav, segments } from '../data/site.js'; import Btn from '../components/Btn.astro'; import Icon from '../components/Icon.astro'; import Img from '../components/Img.astro';
+import { site, nav, segments } from '../data/site.js'; import Btn from '../components/Btn.astro'; import Icon from '../components/Icon.astro'; import Img from '../components/Img.astro'; import WhatsApp from '../components/WhatsApp.astro'; import Chat from '../components/Chat.astro';
 const { title, desc, type = 'website', image = '/img/og.jpg', schema, noindex = false } = Astro.props;
 const path = Astro.url.pathname; const url = new URL(path, Astro.site); const full = title ? `${title} | Celesta` : 'Celesta | Clear, research-backed business advice';
 const cur = (h) => (h === '/' ? path === '/' : path.startsWith(h)) ? 'page' : undefined;
@@ -25,14 +25,16 @@ const cols = [['Company', [['About Us', '/about-us/'], ['Case Studies', '/case-s
     <nav aria-label="Main"><ul>{nav.map(([l, h]) => h === '/services/'
       ? <li class="has-sub"><a href={h} aria-current={cur(h)}>{l}</a><button type="button" aria-expanded="false" aria-label="Show services"><Icon n="down" s={14} w={2.2} /></button><ul class="sub">{segments.map((s) => <li><a href={s.href}>{s.title}</a></li>)}</ul></li>
       : <li><a href={h} aria-current={cur(h)}>{l}</a></li>)}</ul></nav>
-    <Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn>
+    <div class="head-end"><WhatsApp v="head" /><Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn></div>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span><i></i><i></i></span></button>
   </header>
-  <div class="menu" id="menu" data-lenis-prevent><nav aria-label="Mobile"><ul>{nav.map(([l, h]) => <li><a href={h} aria-current={cur(h)}>{l}</a>{h === '/services/' && <ul>{segments.map((s) => <li><a href={s.href}>{s.title}</a></li>)}</ul>}</li>)}</ul></nav><Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn></div>
+  <div class="menu" id="menu" data-lenis-prevent><nav aria-label="Mobile"><ul>{nav.map(([l, h]) => <li><a href={h} aria-current={cur(h)}>{l}</a>{h === '/services/' && <ul>{segments.map((s) => <li><a href={s.href}>{s.title}</a></li>)}</ul>}</li>)}</ul></nav><div class="menu-end"><Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn><WhatsApp v="menu" /></div></div>
   <main id="main"><slot /></main>
   <footer class="site-foot"><div class="foot-top"><div><a class="logo" href="/" aria-label="Celesta home"><Img n="logo-white" alt="" /></a><p>Clear, research-backed advice for startups, SMEs, enterprises and public institutions.</p><p class="small">House 11B, Road 30, Gulshan Ave<br />Dhaka, Bangladesh<br /><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
     {cols.map(([h, ls]) => <div><h2>{h}</h2><ul>{ls.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul></div>)}</div>
     <div class="foot-end"><span>© {new Date().getFullYear()} Celesta</span><div><a href="/privacy-policy/">Privacy Policy</a><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a><a href={site.facebook} rel="noopener" target="_blank">Facebook</a></div></div></footer>
+  <WhatsApp v="float" />
+  <Chat />
   <script>import '../scripts/main.js';</script>
 </body>
 </html>

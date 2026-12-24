@@ -1,0 +1,23 @@
+---
+// WhatsApp chat window. It opens from every WhatsApp button, takes the message, then hands over to WhatsApp.
+import { site, waLink, waBase } from '../data/site.js'; import Icon from './Icon.astro';
+const topics = [['Fundraising', 'I would like help with fundraising.'], ['Operations', 'I would like to improve our operations.'], ['Digital & AI', 'I would like to talk about digital and AI projects.'], ['Research', 'I would like to talk about a research project.']];
+---
+{waLink && <div class="chat" id="wa-chat" role="dialog" aria-labelledby="chat-h" data-chat data-base={waBase} data-text={site.whatsappText} data-days={site.openDays.join()} data-from={site.openFrom} data-to={site.openTo} data-lenis-prevent hidden>
+  <div class="chat-top"><img src="/favicon.svg" width="44" height="44" alt="" /><div><h2 class="h4" id="chat-h" tabindex="-1">Chat with Celesta</h2><p class="chat-state" data-state>{site.hours}</p></div><button type="button" class="chat-x" data-chat-x aria-label="Close chat"><Icon n="x" /></button></div>
+  <div class="chat-step" data-step="write">
+    <p class="chat-say">Hello! What can we help you with? Pick a topic or write your own message.</p>
+    <div class="chat-topics" role="group" aria-label="Topics">{topics.map(([l, t]) => <button type="button" data-topic={t} aria-pressed="false">{l}</button>)}</div>
+    <div class="field"><label for="chat-m">Your message</label><textarea id="chat-m" rows="3" maxlength="300" placeholder={site.whatsappText} data-msg></textarea></div>
+    <a class="chat-go" href={waLink} target="_blank" rel="noopener" data-go>Continue on WhatsApp <Icon n="go" /></a>
+    <p class="chat-note">You press send in WhatsApp, and our reply arrives there.</p>
+  </div>
+  <div class="chat-step" data-step="scan" hidden>
+    <button type="button" class="chat-back" data-back><Icon n="left" s={16} /> Edit message</button>
+    <h3 class="h4" tabindex="-1" data-scan-h>Scan to chat on your phone</h3>
+    <div class="chat-qr" role="img" aria-label="QR code that opens this chat in WhatsApp on your phone" data-qr></div>
+    <p data-scan-note>Point your phone camera at the code. WhatsApp opens with your message ready to send.</p>
+    <a class="chat-go line" href={waLink} target="_blank" rel="noopener" data-web>Use WhatsApp on this computer</a>
+    <p class="chat-note">Not signed in here? WhatsApp will show its own code to link your phone.</p>
+  </div>
+</div>}

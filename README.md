@@ -17,6 +17,6 @@ Astro, GSAP (ScrollTrigger, SplitText, Flip), Three.js and Lenis. The finished s
 
 ## Before launch
 
-1. Set `phone`, `whatsapp` and `formEndpoint` in `src/data/site.js`. Until `formEndpoint` is set, forms open a ready-written email instead of sending.
+1. Set `phone`, `whatsapp` and `formEndpoint` in `src/data/site.js`. `whatsapp` holds a sample number that reaches nobody, so replace it before launch. Until `formEndpoint` is set, forms open a ready-written email instead of sending.
 2. Replace every value in [square brackets].
 3. Connect a calendar if bookings should be confirmed automatically. The times shown are not checked against anyone's calendar.

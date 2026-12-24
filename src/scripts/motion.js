@@ -36,6 +36,12 @@ export async function initMotion() {
   $$('[data-open]').forEach((el) => gsap.from(el, { clipPath: 'inset(18% 14% 18% 14% round 32px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 35%', scrub: 0.5 } }));
   $$('[data-turn]').forEach((el) => gsap.fromTo(el, { rotation: -60 }, { rotation: 40, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 } }));
 
+  // Client quotes: words rise line by line when a slide opens
+  const quote = (el, st) => { const q = el.querySelector('blockquote p'), s = SplitText.create(q, { type: 'lines', mask: 'lines' }), tl = gsap.timeline({ ...st, onComplete: () => s.revert() }); tl.from(s.lines, { yPercent: 110, stagger: 0.07, duration: 0.8, ease: 'expo.out' }).from(el.querySelectorAll('.qface, figcaption > span:last-child, .qresult'), { y: 18, autoAlpha: 0, stagger: 0.08, duration: 0.6, clearProps: 'transform,opacity,visibility' }, 0.1); el._tl = tl; el._s = s; };
+  window.__celestaQuote = (el) => { $$('[data-qslide]').forEach((o) => { if (o._tl) { o._tl.progress(1).kill(); o._s.revert(); o._tl = null; } }); quote(el, {}); };
+  $$('[data-qslide].on').forEach((el) => quote(el, { scrollTrigger: { trigger: el, start: 'top 75%', once: true } }));
+  $$('[data-quotes]').forEach((r) => { if ($$('[data-qslide]', r).length === 1) gsap.from(r.querySelector('[data-qline]'), { scaleX: 0, duration: 1.6, ease: 'power2.inOut', scrollTrigger: { trigger: r, start: 'top 55%', once: true } }); });
+
   // 5. Numbers count, charts grow
   $$('[data-count]').forEach((el) => {
     const { count, pre = '', post = '' } = el.dataset, dp = (count.split('.')[1] ?? '').length, o = { v: 0 }, end = el.textContent;

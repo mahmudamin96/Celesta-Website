@@ -6,8 +6,10 @@ export const site = {
   name: 'Celesta',
   email: 'info@celestaadvisory.com',
   phone: null, // e.g. '+880 1X XX XXX XXX'
-  whatsapp: null, // digits only, e.g. '8801XXXXXXXXX'
+  whatsapp: '+880 1000 000000', // SAMPLE NUMBER, does not reach anyone. Replace it with Celesta's real WhatsApp number before launch
+  whatsappText: 'Hello Celesta, I would like to talk about my business.', // message ready to send when the chat opens
   hours: 'Sun–Thu, 10 AM – 6 PM',
+  openDays: [0, 1, 2, 3, 4], openFrom: 10, openTo: 18, // same hours for the chat window, Dhaka time (0 = Sunday)
   address: 'House 11B, Road 30, Gulshan Ave, Dhaka, Bangladesh',
   linkedin: 'https://www.linkedin.com/company/ontik-advisory',
   facebook: 'https://www.facebook.com/ontikadvisory',
@@ -16,6 +18,9 @@ export const site = {
   // While it is null, forms open a ready-written email to `email` instead.
   formEndpoint: null,
 };
+export const waBase = site.whatsapp ? `https://wa.me/${String(site.whatsapp).replace(/\D/g, '')}` : null;
+export const waLink = waBase && `${waBase}?text=${encodeURIComponent(site.whatsappText)}`;
+if (import.meta.env?.PROD && import.meta.env.SSR && /1000\D*000000$/.test(site.whatsapp ?? '')) console.warn('\n[Celesta] WhatsApp is still using the sample number. Set `whatsapp` in src/data/site.js before launch.\n');
 
 export const nav = [
   ['Home', '/'], ['About Us', '/about-us/'], ['Services', '/services/'], ['Case Studies', '/case-studies/'],
@@ -87,6 +92,13 @@ export const cases = [
     problem: 'Documents fell short of what US angel investors expect.', work: 'Fundraising support from strategy through to materials.', result: 'Secured $50K in angel investment from the US.',
     figure: '$50K', figureNote: 'secured from a US-based angel investor', service: 'Fundraising support and advisory', duration: '3 months, then ongoing advice', deliverables: D,
     long: ['LazyChat provides AI-powered customer support for social commerce businesses. It wanted to raise early capital from US angel investors, but its documents and financial model did not meet international standards.', 'Celesta defined the fundraising story, sized the market, built a three-scenario financial model and advised on US incorporation and investment instruments. We then created the plan, teaser and pitch deck.', 'LazyChat secured $50,000 from a US-based angel investor and completed its US incorporation. Celesta continues to tailor its investor materials as it works towards a seed round.'] },
+];
+// Client quotes for the Home page. Only entries with ready: true appear on the published site; the others show while you work on it.
+// Add photo: 'image-name' for a portrait and rating: 5 for stars, but only when the client really gave them.
+export const quotes = [
+  { ready: true, name: 'Kazi Fahmid Hasan', role: 'Asst. Manager, Business Development', org: 'Inovace Technologies', logo: 'l1', text: 'Their strategic guidance and investor-ready support helped us get selected for Accelerating Asia Cohort 11. They weren’t just advisors, they were true partners who understood what startups need to succeed.', result: '$100K secured', note: 'Tipsoi joined the Accelerating Asia 2025 Cohort after 3.5 months of work with Celesta.', href: '/case-studies/tipsoi/' },
+  { ready: false, name: '[Client name]', role: '[Role]', org: 'FitMate', logo: 'l6', text: '[Approved quote from FitMate goes here. Two or three sentences work best.]', result: '$2M secured', note: 'FitMate raised institutional investment with an investor story rebuilt by Celesta.', href: '/case-studies/fitmate/' },
+  { ready: false, name: '[Client name]', role: '[Role]', org: 'LazyChat', logo: 'l-lazychat', text: '[Approved quote from LazyChat goes here. Two or three sentences work best.]', result: '$50K secured', note: 'LazyChat raised angel investment from the US and still works with Celesta.', href: '/case-studies/lazychat/' },
 ];
 export const caseFilters = [['all', 'All'], ['startups', 'Startups'], ['smes', 'SMEs'], ['enterprises', 'Enterprises'], ['government', 'Government & Development']];
 

@@ -1,8 +1,8 @@
 ---
-import Base from '../layouts/Base.astro'; import Hero from '../components/Hero.astro'; import Btn from '../components/Btn.astro'; import Icon from '../components/Icon.astro'; import Img from '../components/Img.astro'; import Cta from '../components/Cta.astro'; import CaseCard from '../components/CaseCard.astro'; import Person from '../components/Person.astro'; import VBars from '../components/VBars.astro';
+import Quotes from '../components/Quotes.astro'; import Base from '../layouts/Base.astro'; import Hero from '../components/Hero.astro'; import Btn from '../components/Btn.astro'; import Icon from '../components/Icon.astro'; import Img from '../components/Img.astro'; import Cta from '../components/Cta.astro'; import CaseCard from '../components/CaseCard.astro'; import Person from '../components/Person.astro'; import VBars from '../components/VBars.astro';
 import { segments, services, logos, steps, faqs, team, cases, caseFilters, articles, events, site } from '../data/site.js';
 import { tools, defaults, tk } from '../data/tools.js';
-const rw = tools[0], r0 = rw.compute(defaults(rw)); const quote = cases[1].quote; const order = [cases[1], cases[0], cases[2]];
+const rw = tools[0], r0 = rw.compute(defaults(rw)); const order = [cases[1], cases[0], cases[2]];
 ---
 <Base desc="Celesta helps startups, SMEs, enterprises and public institutions make confident decisions on growth, operations, fundraising, digital transformation and impact." schema={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }}>
   <Hero home img="meeting" pos="28% 30%" title="Build a stronger business with clear, research-backed advice." sub="Celesta helps startups, SMEs, enterprises, and public institutions make confident decisions on growth, operations, fundraising, digital transformation, and impact.">
@@ -38,8 +38,7 @@ const rw = tools[0], r0 = rw.compute(defaults(rw)); const quote = cases[1].quote
     <div class="chips scroll" role="group" aria-label="Filter stories">{caseFilters.map(([k, l], i) => <button class="chip" style="background-color:var(--b,var(--canvas))" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}</div>
     <div class="grid g3" data-stagger data-items>{order.map((c) => <CaseCard c={c} />)}</div><p class="form-msg" data-empty hidden>We have not published a story for this segment yet. <a class="mag" href="/work-with-celesta/">Tell us about your project</a>.</p></section>
 
-  <section class="band quotes dark"><div class="bg" data-parallax><Img n="audience" sizes="100vw" /></div><div class="stack"><div class="head"><div><h2 data-split>What clients say about working with Celesta</h2></div></div>
-    <figure class="glass"><blockquote data-split>“They weren’t just advisors, they were true partners who understood what startups need to succeed.”</blockquote><figcaption><b class="h4" style="color:#fff">{quote[1]}</b><br />{quote[2]}</figcaption></figure></div></section>
+  <Quotes />
 
   <section class="band stack"><div class="head"><div><h2 data-split>Meet the people behind the advice</h2><p class="lede">Work with advisors who understand business, finance, operations, digital change, and research.</p></div><Btn href="/about-us/#team">Meet the Team</Btn></div><div class="grid g5" data-stagger>{team.map((p) => <Person p={p} />)}</div></section>
 

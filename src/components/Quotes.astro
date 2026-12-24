@@ -1,0 +1,19 @@
+---
+import Img from './Img.astro'; import Icon from './Icon.astro'; import { quotes } from '../data/site.js';
+const list = quotes.filter((q) => q.ready || import.meta.env.DEV), many = list.length > 1, two = (n) => String(n).padStart(2, '0');
+---
+<section class="band quotes dark" aria-labelledby="quotes-h" data-quotes>
+  <div class="qpanel">
+    <div class="qtop"><h2 class="tag" id="quotes-h">What our clients say</h2></div>
+    <div class="qslides">{list.map((q, i) => <figure class:list={['qslide', { on: !i }]} aria-hidden={i ? 'true' : undefined} inert={i > 0} data-qslide>
+      <figcaption><span class:list={['qface', { logo: !q.photo }]}><Img n={q.photo ?? q.logo} alt={q.photo ? `Portrait of ${q.name}` : ''} sizes="146px" /></span><span><b class="h3">{q.name}</b><span>{q.role},<br />{q.org}</span></span></figcaption>
+      <div class="qmain">
+        {q.rating ? <p class="stars" role="img" aria-label={`${q.rating} out of 5 stars`}>{Array.from({ length: q.rating }, () => <i>★</i>)}</p> : <svg class="qmark" width="44" height="34" viewBox="0 0 44 34" fill="currentColor" aria-hidden="true"><path d="M0 34V19C0 8 6 1 17 0v7c-5 1-8 4-8 9h8v18H0Zm26 0V19C26 8 32 1 43 0v7c-5 1-8 4-8 9h8v18H26Z" /></svg>}
+        <blockquote><p>“{q.text}”</p></blockquote>
+        <div class="qline"><i data-qline></i></div>
+        <a class="qresult" href={q.href}><span class="h4">{q.result}</span><span>{q.note}</span><span class="link">Read the story <Icon n="go" s={16} /></span></a>
+      </div>
+    </figure>)}</div>
+    {many && <div class="qnav"><p class="h3" aria-live="polite"><span class="sr">Client </span><span data-qn>01</span>/{two(list.length)}</p><div class="row"><button type="button" class="qbtn" data-qprev aria-label="Previous client"><Icon n="left" /></button><button type="button" class="qbtn" data-qpause aria-pressed="false" aria-label="Pause slides"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M7 5h3v14H7zM14 5h3v14h-3z" /><path class="pl" d="M8 5v14l11-7z" /></svg></button><button type="button" class="qbtn" data-qnext aria-label="Next client"><Icon n="right" /></button></div></div>}
+  </div>
+</section>

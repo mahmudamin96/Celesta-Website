@@ -3,6 +3,8 @@ import { initCalc } from './calc.js';
 import { initForms } from './forms.js';
 import { initBooking } from './booking.js';
 import { initDash } from './dashboard.js';
+import './quotes.js';
+import './chat.js';
 
 initUi(); initCalc(); initForms(); initBooking(); initDash();
 

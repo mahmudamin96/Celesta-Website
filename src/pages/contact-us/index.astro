@@ -1,6 +1,6 @@
 ---
-import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Btn from '../../components/Btn.astro'; import Icon from '../../components/Icon.astro'; import Img from '../../components/Img.astro'; import Field from '../../components/Field.astro'; import { site } from '../../data/site.js';
-const ways = [['phone', 'Phone', site.phone ?? '[Official number]', site.phone && `tel:${site.phone.replace(/\s/g, '')}`], ['chat', 'WhatsApp', site.whatsapp ? 'Message us' : '[WhatsApp link]', site.whatsapp && `https://wa.me/${site.whatsapp}`], ['mail', 'Email', site.email, `mailto:${site.email}`], ['clock', 'Office hours', site.hours]];
+import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Btn from '../../components/Btn.astro'; import Icon from '../../components/Icon.astro'; import Img from '../../components/Img.astro'; import Field from '../../components/Field.astro'; import { site, waLink } from '../../data/site.js';
+const ways = [['phone', 'Phone', site.phone ?? '[Official number]', site.phone && `tel:${site.phone.replace(/\s/g, '')}`], ['chat', 'WhatsApp', site.whatsapp ? 'Message us' : '[WhatsApp link]', waLink], ['mail', 'Email', site.email, `mailto:${site.email}`], ['clock', 'Office hours', site.hours]];
 ---
 <Base title="Contact Us" desc="Contact Celesta by phone, WhatsApp, email or message.">
   <Hero img="office" title="Contact us" sub="For general questions. If you want to start a project or partnership, use Work With Celesta."><div data-hero-in><Btn href="/work-with-celesta/" v="accent">Work With Celesta</Btn></div></Hero>
