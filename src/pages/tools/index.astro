@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Icon from '../../components/Icon.astro'; import Cta from '../../components/Cta.astro'; import Chart from '../../components/Chart.astro';
+import { tools, defaults } from '../../data/tools.js';
+---
+<Base title="Tools & Calculators" desc="Free calculators for runway, outsourcing cost, AI return and research scope.">
+  <Hero img="sme" title="Get a useful answer in two minutes" sub="Free tools that show results on the page. No sign-up needed." />
+  <section class="band stack" style="gap:20px"><div class="grid g2" data-stagger>{tools.map((t) => { const c = t.compute(defaults(t)).chart; return <a class="pic toolcard" href={`/tools/${t.slug}/`}><div class="prev"><Chart chart={c} h={170} labels={false} /></div><div class="in"><span class="small mag">{t.who}</span><h2 class="h3">{t.title}</h2><p>{t.line}</p><div class="foot"><span class="label">Open Tool</span><span class="dot"><Icon n="go" /></span></div></div></a>; })}</div><p class="small">Previews use example figures.</p></section>
+  <Cta title="Want to talk through your result?" sub="Bring your numbers to a 30-minute consultation and an advisor will help you read them." />
+</Base>

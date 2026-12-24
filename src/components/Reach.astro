@@ -1,0 +1,4 @@
+---
+import { site } from '../data/site.js';
+---
+<div class="card"><h2 class="h4">Prefer to reach out directly?</h2><p>{site.phone ? <a href={`tel:${site.phone.replace(/\s/g, '')}`}>Phone: {site.phone}</a> : 'Phone: [Official number]'}<br />{site.whatsapp ? <a href={`https://wa.me/${site.whatsapp}`}>WhatsApp us</a> : 'WhatsApp: [WhatsApp link]'}<br /><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.hours}</p></div>

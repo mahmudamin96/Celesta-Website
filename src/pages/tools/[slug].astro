@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Btn from '../../components/Btn.astro'; import Icon from '../../components/Icon.astro'; import Chart from '../../components/Chart.astro'; import ArticleCard from '../../components/ArticleCard.astro';
+import { tools, defaults } from '../../data/tools.js'; import { articles } from '../../data/site.js';
+export const getStaticPaths = () => tools.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+const { t } = Astro.props; const r = t.compute(defaults(t));
+---
+<Base title={t.page} desc={t.line}>
+  <Hero img="sme" title={t.page} sub={`${t.line} ${t.who}.`} />
+  <section class="band"><form class="calc" data-calc={t.slug} novalidate><div class="panel" style="align-content:start"><h2 class="h3">Your numbers</h2>{t.fields.map((f) => <div class="field"><label for={f.id}>{f.label}</label>{f.options ? <select id={f.id} name={f.id}>{f.options.map(([v, l]) => <option value={v} selected={v === f.value}>{l}</option>)}</select> : <div class="affix">{f.pre && <span class="pre">{f.pre}</span>}<input id={f.id} name={f.id} inputmode="decimal" autocomplete="off" value={f.value.toLocaleString('en-US')} aria-describedby={`${f.id}-e`} />{f.post && <span class="post">{f.post}</span>}</div>}<span class="err" id={`${f.id}-e`}></span></div>)}<p class="small">We do not store the numbers you enter.</p></div>
+    <div class="out"><div class="two" aria-live="polite">{['a', 'b'].map((k) => <div><p>{r[k][0] && <span data-out={k + '0'}>{r[k][0]}</span>}</p><p class="big" data-out={k + '1'}>{r[k][1]}</p><p class="small" data-out={k + '2'}>{r[k][2]}</p></div>)}</div><div><h2 class="h4" style="margin-bottom:18px">{r.chart.title}</h2><div data-chart><Chart chart={r.chart} h={240} /></div></div><div class="row noprint"><Btn data-discuss>Discuss This Result</Btn><button class="link" type="button" data-print style="padding-left:12px">Save as PDF <Icon n="load" s={16} /></button></div></div></form></section>
+  <section class="band tight"><div class="split" style="align-items:start"><div class="flow"><h2 class="h3">How this is worked out</h2><p>{t.how}</p></div><div class="flow"><h2 class="h3">What to do next</h2><p>{t.next}</p></div></div></section>
+  <section class="band stack noprint"><h2 data-split>Read next</h2><div class="grid g2" data-stagger>{articles.map((a) => <ArticleCard href={`/insights/${a.slug}/`} img={a.img} meta={`${a.topic} · ${a.read} min read`} title={a.title} />)}</div></section>
+</Base>

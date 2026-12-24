@@ -1,0 +1,9 @@
+---
+import Img from './Img.astro';
+const { c, h = 'h3' } = Astro.props; const H = h;
+---
+<a class="pic" href={`/case-studies/${c.slug}/`} data-cat={c.segment}>
+  <div class="shot" style="aspect-ratio:416/327"><Img n={c.img} alt={`${c.client} case study`} /></div>
+  <div class="in"><H class="h4">{c.title}</H>
+    <dl class="dl"><div><dt>Problem</dt><dd>{c.problem}</dd></div><div><dt>Work</dt><dd>{c.work}</dd></div><div class="res"><dt>Result</dt><dd>{c.result}</dd></div></dl></div>
+</a>

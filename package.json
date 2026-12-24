@@ -1,0 +1,20 @@
+{
+  "name": "celesta-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/work-sans": "^5.3.1",
+    "astro": "^7.5.3",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  }
+}

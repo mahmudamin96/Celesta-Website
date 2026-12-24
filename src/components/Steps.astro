@@ -1,0 +1,4 @@
+---
+const { steps } = Astro.props;
+---
+<ol class="grid g4" data-stagger>{steps.map(([t, d], i) => <li class="tile"><span class="num mag">{i + 1}</span><div><h3 class="h4">{t}</h3><p class="small">{d}</p></div></li>)}</ol>

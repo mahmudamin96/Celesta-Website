@@ -1,0 +1,6 @@
+---
+import man from '../data/images.json';
+const { n, alt = '', eager = false, sizes = '(max-width: 820px) 100vw, 50vw', ...rest } = Astro.props;
+const m = man[n];
+---
+<img src={`/img/${n}.webp`} srcset={m.sm ? `/img/${n}-sm.webp 760w, /img/${n}.webp ${m.w}w` : undefined} sizes={m.sm ? sizes : undefined} width={m.w} height={m.h} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} {...rest} />

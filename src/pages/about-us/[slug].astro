@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Btn from '../../components/Btn.astro'; import Img from '../../components/Img.astro'; import Icon from '../../components/Icon.astro'; import Cta from '../../components/Cta.astro'; import ArticleCard from '../../components/ArticleCard.astro';
+import { team, cases, articles } from '../../data/site.js';
+export const getStaticPaths = () => team.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props; const first = p.name.split(' ')[0];
+const res = [['$2M', 'FitMate', 'Institutional investment, after two engagements', 'fitmate'], ['$100K', 'Tipsoi', 'Accelerating Asia 2025 Cohort, 3.5-month project', 'tipsoi'], ['$50K', 'LazyChat', 'US angel investment, then ongoing advice', 'lazychat']];
+const mine = [...articles].sort((a, b) => (b.author === p.slug) - (a.author === p.slug)); const wrote = articles.filter((a) => a.author === p.slug);
+const intro = p.intro ?? `${p.name} is a ${p.role} at Celesta, a Dhaka-based advisory firm for startups, SMEs, enterprises and public institutions.`.replace('a Chief Operating Officer', 'Chief Operating Officer');
+---
+<Base title={p.name} desc={`${p.name}, ${p.role} at Celesta.`} image={`/img/${p.img}.webp`} schema={{ '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: p.role, sameAs: p.linkedin, worksFor: { '@type': 'Organization', name: 'Celesta' } }}>
+  <Hero size="tall profile" display title={p.name}><p class="h4" style="color:#fff" data-hero-in>{p.role}</p><p class="lede" data-hero-in>{intro}</p><div class="row" data-hero-in><Btn href="/book-a-consultation/" v="accent">Book With {first}</Btn><a class="link" href={p.linkedin} target="_blank" rel="noopener" style="padding-left:12px">LinkedIn <Icon n="go" s={16} /></a></div>
+    <div slot="right" class="portrait shot" data-hero-pic><Img n={p.img} alt={`Portrait of ${p.name}`} eager /></div></Hero>
+  <section class="band whiteb"><div class="split" style="align-items:start"><div class="flow"><h2 data-split>Background</h2>{(p.bio ?? [`[Short biography of ${p.name}: background, areas of expertise and what clients can ask about.]`]).map((t) => <p>{t}</p>)}</div>
+    <div><h2 class="h3" style="margin-bottom:20px">Client results at Celesta</h2><div class="rows">{res.map(([n, c, d, s]) => <a class="result" href={`/case-studies/${s}/`}><b class="h4 mag">{n}</b><div><b class="h4">{c}</b><p class="small">{d}</p></div><span class="dot"><Icon n="go" /></span></a>)}</div></div></div></section>
+  <section class="band stack"><h2 data-split>{wrote.length ? `Written by ${first}, and more` : 'Insights from Celesta'}</h2><div class="grid g3" data-stagger>{mine.map((a) => <ArticleCard href={`/insights/${a.slug}/`} img={a.img} meta={`${a.author === p.slug ? `By ${p.name}` : a.topic} · ${a.read} min read`} title={a.title} />)}<ArticleCard href="/case-studies/fitmate/" img="startup" meta="Case study · $2M raised" title={cases[0].title} /></div></section>
+  <Cta title={`Want to talk your plans through with ${first}?`} />
+</Base>

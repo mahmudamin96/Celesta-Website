@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+const { href, v = 'primary', type = 'button', ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class={`btn ${v}`} href={href} type={href ? undefined : type} {...rest}><span><slot /></span><span class="arr"><Icon n="go" /><Icon n="go" /></span></Tag>

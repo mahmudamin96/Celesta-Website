@@ -1,0 +1,38 @@
+---
+import '@fontsource/poppins/latin-400.css'; import '@fontsource/poppins/latin-500.css'; import '@fontsource/work-sans/latin-400.css'; import '@fontsource/work-sans/latin-500.css';
+import '../styles/global.css';
+import { site, nav, segments } from '../data/site.js'; import Btn from '../components/Btn.astro'; import Icon from '../components/Icon.astro'; import Img from '../components/Img.astro';
+const { title, desc, type = 'website', image = '/img/og.jpg', schema, noindex = false } = Astro.props;
+const path = Astro.url.pathname; const url = new URL(path, Astro.site); const full = title ? `${title} | Celesta` : 'Celesta | Clear, research-backed business advice';
+const cur = (h) => (h === '/' ? path === '/' : path.startsWith(h)) ? 'page' : undefined;
+const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Celesta', url: Astro.site.href, email: site.email, telephone: site.phone || undefined, logo: new URL('/img/logo-color.webp', Astro.site).href, address: { '@type': 'PostalAddress', streetAddress: 'House 11B, Road 30, Gulshan Ave', addressLocality: 'Dhaka', addressCountry: 'BD' }, sameAs: [site.linkedin, site.facebook] };
+const cols = [['Company', [['About Us', '/about-us/'], ['Case Studies', '/case-studies/'], ['Events, Summits & Webinars', '/events/'], ['Contact Us', '/contact-us/']]], ['Services', segments.map((s) => [s.title, s.href])], ['Resources', [['Insights Hub', '/insights/'], ['Resources & Downloads', '/insights/resources/'], ['Market Dashboard', '/insights/market-dashboard/'], ['Tools & Calculators', '/tools/']]], ['Start here', [['Book a Consultation', '/book-a-consultation/'], ['Work With Celesta', '/work-with-celesta/'], ['Client Community Space', '/community/']]]];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title><meta name="description" content={desc} /><link rel="canonical" href={url.href} />{noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#2A0F2C" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="sitemap" href="/sitemap.xml" />
+  <meta property="og:type" content={type} /><meta property="og:title" content={full} /><meta property="og:description" content={desc} /><meta property="og:url" content={url.href} /><meta property="og:image" content={new URL(image, Astro.site).href} /><meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema ? [org, schema] : org)} />
+  <script is:inline>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');setTimeout(function(){d.classList.add('shown')},2500)})(document.documentElement)</script>
+</head>
+<body data-email={site.email} data-endpoint={site.formEndpoint}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head" data-head>
+    <a class="logo" href="/" aria-label="Celesta home"><Img n="logo-white" eager alt="" /></a>
+    <nav aria-label="Main"><ul>{nav.map(([l, h]) => h === '/services/'
+      ? <li class="has-sub"><a href={h} aria-current={cur(h)}>{l}</a><button type="button" aria-expanded="false" aria-label="Show services"><Icon n="down" s={14} w={2.2} /></button><ul class="sub">{segments.map((s) => <li><a href={s.href}>{s.title}</a></li>)}</ul></li>
+      : <li><a href={h} aria-current={cur(h)}>{l}</a></li>)}</ul></nav>
+    <Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span><i></i><i></i></span></button>
+  </header>
+  <div class="menu" id="menu" data-lenis-prevent><nav aria-label="Mobile"><ul>{nav.map(([l, h]) => <li><a href={h} aria-current={cur(h)}>{l}</a>{h === '/services/' && <ul>{segments.map((s) => <li><a href={s.href}>{s.title}</a></li>)}</ul>}</li>)}</ul></nav><Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn></div>
+  <main id="main"><slot /></main>
+  <footer class="site-foot"><div class="foot-top"><div><a class="logo" href="/" aria-label="Celesta home"><Img n="logo-white" alt="" /></a><p>Clear, research-backed advice for startups, SMEs, enterprises and public institutions.</p><p class="small">House 11B, Road 30, Gulshan Ave<br />Dhaka, Bangladesh<br /><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+    {cols.map(([h, ls]) => <div><h2>{h}</h2><ul>{ls.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul></div>)}</div>
+    <div class="foot-end"><span>© {new Date().getFullYear()} Celesta</span><div><a href="/privacy-policy/">Privacy Policy</a><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a><a href={site.facebook} rel="noopener" target="_blank">Facebook</a></div></div></footer>
+  <script>import '../scripts/main.js';</script>
+</body>
+</html>

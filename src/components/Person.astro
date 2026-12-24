@@ -1,0 +1,5 @@
+---
+import Img from './Img.astro'; import Icon from './Icon.astro';
+const { p } = Astro.props;
+---
+<a class="pic person" href={`/about-us/${p.slug}/`}><div class="shot"><Img n={p.img} alt={`Portrait of ${p.name}`} sizes="(max-width:820px) 50vw, 20vw" /></div><div class="in"><h3 class="h4">{p.name}</h3><span class="small">{p.role}</span><span class="link">View profile <Icon n="go" s={16} /></span></div></a>

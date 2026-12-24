@@ -1,0 +1,6 @@
+---
+const { chart, h = 200, labels = true } = Astro.props;
+const max = chart.bars ? Math.max(...chart.bars.map((b) => b[1]), 1) : Math.max(...chart.rows.map((r) => r[1]), 1);
+---
+{chart.bars ? <div class="bars" data-bars style={`--h:${h}px`}>{chart.bars.map(([l, v, lt]) => <div class:list={{ lt }}><i style={`height:${(v / max) * (labels ? 88 : 100)}%`}></i>{labels && <span>{l}</span>}</div>)}</div>
+: <div class="hbars" data-hbars>{chart.rows.map(([l, v, s]) => <div><p>{l}<b class="label">{s}</b></p><div class="tr"><i style={`width:${(v / max) * 100}%`}></i></div></div>)}</div>}

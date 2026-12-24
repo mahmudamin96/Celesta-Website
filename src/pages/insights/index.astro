@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Btn from '../../components/Btn.astro'; import Img from '../../components/Img.astro'; import Icon from '../../components/Icon.astro'; import Cta from '../../components/Cta.astro'; import InsightNav from '../../components/InsightNav.astro'; import Field from '../../components/Field.astro';
+import { articles } from '../../data/site.js'; const topics = ['Fundraising', 'Operations', 'Digital & AI', 'Research & Impact'];
+---
+<Base title="Insights" desc="Practical articles on fundraising, operations, digital change and research from Celesta advisors.">
+  <Hero img="pitch" pos="50% 30%" title="Insights to guide your next move" sub="Practical articles written by Celesta advisors."><InsightNav /></Hero>
+  <section class="band stack" data-filters><div class="head" style="align-items:center"><div class="chips scroll" role="group" aria-label="Filter by topic" style="max-width:none;display:flex">{['All topics', ...topics].map((t, i) => <button class="chip" data-f={i ? t : 'all'} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div><div class="field" style="min-width:280px"><label class="sr" for="q">Search insights</label><input id="q" type="search" placeholder="Search insights" data-search /></div></div>
+    <div class="grid" data-items>{articles.map((a) => <a class="feature light" href={`/insights/${a.slug}/`} data-cat={a.topic}><div class="shot"><Img n={a.img} /></div><div class="flow"><span class="small mag">{a.topic} · {a.read} min read</span><h2 class="h3">{a.title}</h2><p>{a.lede}</p><span class="link">Read Article <Icon n="go" s={16} /></span></div></a>)}</div>
+    <p class="form-msg" style="background:#fff" data-empty hidden>No articles match yet. Try another topic or a shorter search.</p></section>
+  <section class="band lav2 tight"><form class="split form" style="align-items:end" data-form="Newsletter" novalidate><h2 class="h3">Get new insights by email once a month</h2><div class="flow" style="justify-items:stretch"><div class="subs"><Field id="email" label="Email" type="email" ph="name@company.com" auto="email" /><Btn type="submit">Subscribe</Btn></div><p class="form-msg" role="status"></p></div></form></section>
+  <Cta />
+</Base>

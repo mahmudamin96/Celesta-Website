@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Btn from '../../components/Btn.astro'; import Icon from '../../components/Icon.astro'; import Field from '../../components/Field.astro'; import Reach from '../../components/Reach.astro'; import { site } from '../../data/site.js';
+const orgs = ['Startup or venture', 'Small or medium business', 'Enterprise or corporation', 'Government or development organisation', 'Other'];
+---
+<Base title="Book a Consultation" desc="Book a free 30-minute call with a Celesta advisor.">
+  <Hero img="meeting" pos="28% 30%" title="Book a 30-minute consultation" sub="Talk to an advisor about your goals and current challenge. We will tell you honestly whether Celesta is the right fit." />
+  <section class="band"><div class="book"><aside class="grid" style="gap:28px"><ul class="ticks">{['The call lasts 30 minutes and is free', 'Have your main question ready', 'You leave with a suggested next step'].map((x) => <li><Icon n="check" />{x}</li>)}</ul><Reach /></aside>
+    <form class="panel form" data-form="Consultation request" data-booking novalidate><h2 class="h3">Choose a date and time</h2><noscript><p class="form-msg">Online booking needs JavaScript. Please email {site.email} with a time that suits you.</p></noscript>
+      <div class="cal-wrap"><div><div class="cal-head"><b class="h4" data-month aria-live="polite"></b><div><button type="button" data-prev aria-label="Previous month"><Icon n="left" /></button><button type="button" data-next aria-label="Next month"><Icon n="right" /></button></div></div><div class="cal" data-cal></div></div><div class="slots" data-slots></div></div><input type="hidden" name="slot" />
+      <h2 class="h3">Your details</h2><div class="two"><Field id="name" label="Name" ph="Your full name" auto="name" /><Field id="email" label="Email" type="email" ph="name@company.com" auto="email" /><Field id="company" label="Company" ph="Company name" auto="organization" req={false} /><Field id="segment" label="I represent a" opts={orgs} /></div><Field id="message" label="What would you like to discuss?" type="area" ph="A sentence or two is enough" /><p class="form-msg" role="status"></p>
+      <div class="confirm"><b data-slot-label>Choose a date and time above</b><Btn type="submit">Request This Time</Btn></div><p class="small">Celesta confirms every booking by email.</p></form></div></section>
+</Base>

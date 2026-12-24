@@ -1,0 +1,4 @@
+---
+import { market } from '../data/site.js';
+---
+<div class="vbars" data-vbars>{market.rows.map((r, i) => <div class:list={{ hot: i === 1 }}><b class="h3">${r.funding}M</b><i style={`height:${Math.round((r.funding / 124) * 74)}%`}></i><span class="small">{r.label}</span></div>)}</div>

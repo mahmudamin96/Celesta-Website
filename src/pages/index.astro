@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro'; import Hero from '../components/Hero.astro'; import Btn from '../components/Btn.astro'; import Icon from '../components/Icon.astro'; import Img from '../components/Img.astro'; import Cta from '../components/Cta.astro'; import CaseCard from '../components/CaseCard.astro'; import Person from '../components/Person.astro'; import VBars from '../components/VBars.astro';
+import { segments, services, logos, steps, faqs, team, cases, caseFilters, articles, events, site } from '../data/site.js';
+import { tools, defaults, tk } from '../data/tools.js';
+const rw = tools[0], r0 = rw.compute(defaults(rw)); const quote = cases[1].quote; const order = [cases[1], cases[0], cases[2]];
+---
+<Base desc="Celesta helps startups, SMEs, enterprises and public institutions make confident decisions on growth, operations, fundraising, digital transformation and impact." schema={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }}>
+  <Hero home img="meeting" pos="28% 30%" title="Build a stronger business with clear, research-backed advice." sub="Celesta helps startups, SMEs, enterprises, and public institutions make confident decisions on growth, operations, fundraising, digital transformation, and impact.">
+    <div class="row" data-hero-in><Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn><Btn href="/work-with-celesta/" v="light">Work With Celesta</Btn></div>
+    <a slot="right" class="story glass" href="/case-studies/fitmate/" data-hero-in><span class="num" style="color:#fff">$2M</span><span>raised by FitMate with an investor story rebuilt by Celesta</span><span class="link">Read the Story <Icon n="go" s={16} /></span></a>
+    <div slot="below" class="segs grid g4">{segments.map((s) => <a class="seg glass" href={s.href} data-hero-in><span class="h4" style="color:#fff">{s.key === 'startups' ? s.title : s.short}</span><span class="dot pink"><Icon n="go" s={16} /></span><span class="small">{s.line}</span></a>)}</div>
+  </Hero>
+
+  <section class="band"><div class="trust"><h2 data-split>Our work in numbers</h2><div class="grid g3">
+    <div><p class="num" data-count="3">3</p><p class="lbl">startups funded</p><p class="small">FitMate, Tipsoi and LazyChat</p></div>
+    <div><p class="num" data-count="10">10</p><p class="lbl">team and advisors</p><p class="small">Five on the team, five advisors</p></div>
+    <div><p class="num" data-count="2.15" data-pre="$" data-post="M">$2.15M</p><p class="lbl">raised by clients we supported</p><p class="small">FitMate $2M, Tipsoi $100K and LazyChat $50K</p></div></div></div>
+    <div class="marquee" data-marquee><ul>{logos.map(([k, n]) => <li><Img n={k} alt={n} /></li>)}</ul></div></section>
+
+  <section class="band whiteb stack"><div class="head"><div><h2 data-split>Support for every stage of growth</h2><p class="lede">From early business readiness to digital transformation, Celesta helps teams turn complex questions into clear action.</p></div><Btn href="/services/">Explore Services</Btn></div>
+    <div class="grid g4" data-stagger>{services.map((s) => <a class="pic" style="background:var(--canvas)" href={s.href}><div class="shot" style="aspect-ratio:1/.86"><Img n={s.img} sizes="(max-width:820px) 100vw, 25vw" /></div><div class="in"><h3 class="h4">{s.title}</h3><p class="small">{s.line}</p><div class="foot"><span class="label">Explore service</span><span class="dot"><Icon n="go" /></span></div></div></a>)}</div></section>
+
+  <section class="band"><div class="split"><div class="flow"><h2 data-split>See how Celesta works</h2><p class="lede">Watch a short introduction to Celesta’s approach and how we help teams move from questions to decisions.</p><Btn data-open="video">Watch the Video</Btn></div>
+    <button class="video" type="button" data-open="video" data-zoom aria-label="Watch the introduction to Celesta"><Img n="office" /><span class="play"><Icon n="play" s={30} /></span><span class="cap glass">An introduction to Celesta</span></button></div>
+    <dialog id="video" data-video={site.introVideo} aria-label="Introduction to Celesta"><button class="x" type="button" data-close aria-label="Close"><Icon n="x" /></button><div class="frame dark"><div class="flow" style="justify-items:center"><h2 class="h3">[Introduction video]</h2><p>The video will play here once Celesta supplies it.</p></div></div></dialog></section>
+
+  <section class="band lav2"><div class="toolband"><div class="flow"><h2 data-split>Start with a quick number check</h2><p class="lede">Use simple tools to understand your runway, costs, or readiness before you speak with an advisor.</p><div class="row"><Btn href="/tools/runway/">Try the Calculator</Btn><Btn href="/tools/" v="outline">View All Tools</Btn></div></div>
+    <form class="mini" style="background:#fff" data-calc="runway"><div><h3>Startup Runway Calculator</h3><p>See how long your current cash can support your plan.</p></div>
+      <div class="three">{rw.fields.slice(0, 3).map((f) => <div class="field"><label for={`m-${f.id}`}>{f.label}</label><div class="affix"><span class="pre">৳</span><input id={`m-${f.id}`} name={f.id} inputmode="numeric" autocomplete="off" value={f.value.toLocaleString('en-US')} /></div></div>)}</div>
+      <div class="out"><div><p class="small">Your cash lasts</p><p class="h2" style="color:var(--plum);white-space:nowrap;font-size:clamp(28px,2.6vw,38px)" data-out="a1" aria-live="polite">{r0.a[1]}</p></div><div class="bars" data-chart data-nolabels style="--h:110px" aria-hidden="true">{r0.chart.bars.map((b) => <div class:list={{ lt: b[2] }}><i style={`height:${(b[1] / 6000000) * 100}%`}></i></div>)}</div></div></form></div></section>
+
+  <section class="band stack"><div class="head"><div><h2 data-split>Data, reports, and insights to guide your next move</h2><p class="lede">Explore sector research, interactive market trends, and practical articles written by Celesta advisors.</p></div><a class="link" href="/insights/">Read All Insights <Icon n="go" s={16} /></a></div>
+    <div class="bento" data-stagger><div class="dash dark"><div class="top"><div class="flow" style="gap:8px"><h3>Interactive Market Dashboard</h3><p>Explore startup investment trends directly inside the site.</p></div><Btn href="/insights/market-dashboard/" v="light">Explore Market Data</Btn></div><VBars /><p class="small">Startup funding in Bangladesh. Source: LightCastle Partners</p></div>
+      <div class="side"><div class="report"><div class="cover"><Img n="logo-white" /><span class="h4" style="color:#fff">Reports & playbooks</span></div><div class="flow" style="align-content:center"><h3 class="h4">Reports & Whitepapers</h3><p>Focused research reports and practical playbooks.</p><a class="link" href="/insights/resources/">Browse Resources <Icon n="go" s={16} /></a></div></div>
+        <div class="artlist">{articles.map((a) => <a href={`/insights/${a.slug}/`}><div class="shot"><Img n={a.img} sizes="120px" /></div><div><span class="small mag">{a.topic} · {a.read} min read</span><h3 class="h4">{a.title}</h3></div></a>)}</div></div></div></section>
+
+  <section class="band whiteb stack" data-filters><div class="head"><div><h2 data-split>Stories behind the work</h2><p class="lede">Explore how Celesta supports clients through real challenges, clear plans, and practical next steps.</p></div><Btn href="/case-studies/">View Case Studies</Btn></div>
+    <div class="chips scroll" role="group" aria-label="Filter stories">{caseFilters.map(([k, l], i) => <button class="chip" style="background-color:var(--b,var(--canvas))" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}</div>
+    <div class="grid g3" data-stagger data-items>{order.map((c) => <CaseCard c={c} />)}</div><p class="form-msg" data-empty hidden>We have not published a story for this segment yet. <a class="mag" href="/work-with-celesta/">Tell us about your project</a>.</p></section>
+
+  <section class="band quotes dark"><div class="bg" data-parallax><Img n="audience" sizes="100vw" /></div><div class="stack"><div class="head"><div><h2 data-split>What clients say about working with Celesta</h2></div></div>
+    <figure class="glass"><blockquote data-split>“They weren’t just advisors, they were true partners who understood what startups need to succeed.”</blockquote><figcaption><b class="h4" style="color:#fff">{quote[1]}</b><br />{quote[2]}</figcaption></figure></div></section>
+
+  <section class="band stack"><div class="head"><div><h2 data-split>Meet the people behind the advice</h2><p class="lede">Work with advisors who understand business, finance, operations, digital change, and research.</p></div><Btn href="/about-us/#team">Meet the Team</Btn></div><div class="grid g5" data-stagger>{team.map((p) => <Person p={p} />)}</div></section>
+
+  <section class="band whiteb stack"><div class="head"><div><h2 data-split>Learn, connect, and grow with the Celesta network</h2><p class="lede">Join upcoming webinars, roundtables, and our dedicated community for founders, clients, and partners.</p></div></div>
+    <div class="split" style="gap:48px;align-items:stretch"><div><h3>Events, Summits & Webinars</h3><div class="rows" style="margin-top:20px">{events.map((e) => <div class="evrow"><div><b class="h4">{e.title}</b><p class="small">{e.date} · {e.place}</p></div><a class="link" href={`/events/${e.slug}/`} aria-label={`Register for the ${e.type.toLowerCase()}`}>Register Now <Icon n="go" s={16} /></a></div>)}</div></div>
+      <div class="comm dark"><Img n="celebrate" /><h3>Client Community Space</h3><p>A dedicated space for clients, founders, and partners to share updates, resources, and peer support.</p><Btn href="/community/" v="light">Join Community</Btn></div></div></section>
+
+  <section class="band path" data-path><h2 data-split>A clear path from first call to action</h2><div class="sky" data-scene="path" aria-hidden="true"></div><ol class="grid g4">{steps.map(([t, d], i) => <li class="tile pstep"><span class="num">{i + 1}</span><div><h3 class="h4">{t}</h3><p class="small">{d}</p></div></li>)}</ol></section>
+
+  <section class="band lav2"><div class="faq"><div class="flow"><h2 data-split>Frequently asked questions</h2><p class="lede">Cannot find your answer? Send us a short message.</p><Btn href="/contact-us/">Contact Us</Btn></div><div>{faqs.map(([q, a], i) => <details open={i === 0} data-acc><summary><h3 class="h4">{q}</h3><span class="dot"><Icon n="plus" /></span></summary><div class="a"><p>{a}</p></div></details>)}</div></div></section>
+  <Cta strip />
+</Base>

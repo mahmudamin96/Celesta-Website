@@ -1,0 +1,8 @@
+---
+const { id, label, type = 'text', ph, req = true, opts, auto } = Astro.props;
+---
+<div class="field"><label for={id}>{label}{!req && <span class="small"> (optional)</span>}</label>
+{opts ? <select id={id} name={id} required={req} aria-describedby={id + '-e'}><option value="">Choose one</option>{opts.map((o) => <option>{o}</option>)}</select>
+: type === 'area' ? <textarea id={id} name={id} placeholder={ph} required={req} aria-describedby={id + '-e'}></textarea>
+: <input id={id} name={id} type={type} placeholder={ph} required={req} autocomplete={auto} aria-describedby={id + '-e'} />}
+<span class="err" id={id + '-e'}></span></div>

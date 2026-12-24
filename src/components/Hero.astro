@@ -1,0 +1,17 @@
+---
+import Img from './Img.astro';
+const { img, pos = '50% 40%', title, sub, size = '', home = false, display = false } = Astro.props;
+---
+<section class:list={['hero dark', size, { 'home-hero': home }]} data-hero>
+  {img && <div class="hero-media" data-scene="hero" data-pos={pos}><Img n={img} eager sizes="100vw" style={`object-position:${pos}`} /></div>}
+  <div class="hero-row">
+    <div class="hero-copy">
+      <slot name="before" />
+      <h1 class:list={{ display: home || display }} data-split>{title}</h1>
+      {sub && <p class="lede" data-hero-in>{sub}</p>}
+      <slot />
+    </div>
+    <slot name="right" />
+  </div>
+  <slot name="below" />
+</section>

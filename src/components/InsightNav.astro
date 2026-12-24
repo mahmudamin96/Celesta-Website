@@ -1,0 +1,4 @@
+---
+const p = Astro.url.pathname; const L = [['Insights', '/insights/'], ['Resources & Downloads', '/insights/resources/'], ['Interactive Market Dashboard', '/insights/market-dashboard/']];
+---
+<nav class="chips" aria-label="Insights sections" data-hero-in>{L.map(([l, h]) => <a class="chip" href={h} aria-current={p === h ? 'page' : undefined}>{l}</a>)}</nav>

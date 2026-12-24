@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Btn from '../../components/Btn.astro'; import Img from '../../components/Img.astro'; import Icon from '../../components/Icon.astro'; import Cta from '../../components/Cta.astro'; import Chart from '../../components/Chart.astro'; import CaseCard from '../../components/CaseCard.astro'; import Steps from '../../components/Steps.astro';
+import { servicePages } from '../../data/services.js'; import { tools, defaults } from '../../data/tools.js'; import { cases } from '../../data/site.js';
+export const getStaticPaths = () => Object.entries(servicePages).map(([slug, s]) => ({ params: { slug }, props: { s } }));
+const { s } = Astro.props; const t = tools.find((x) => x.slug === s.tool); const r = t.compute(defaults(t)); const stories = cases.filter((c) => c.segment === s.seg);
+---
+<Base title={s.title} desc={s.sub} schema={{ '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.sub, provider: { '@type': 'Organization', name: 'Celesta' }, areaServed: 'BD' }}>
+  <Hero img={s.img} size="mid" title={s.h} sub={s.sub}><div class="row" data-hero-in><Btn href={s.a[1]} v="accent">{s.a[0]}</Btn><Btn href={s.b[1]} v="light">{s.b[0]}</Btn></div></Hero>
+  {s.layout === 'rows' ? <section class="band"><div class="faq"><div class="flow"><h2 data-split>{s.offersH}</h2>{s.offersSub && <p>{s.offersSub}</p>}</div><div class="rows">{s.offers.map(([h, d, l]) => <div class="offer"><h3>{h}</h3><div class="flow" style="gap:12px"><p>{d}</p>{l && <span class="pill" style="white-space:normal">{l[0]}</span>}</div></div>)}</div></div></section>
+  : <section class="band stack"><h2 data-split style="max-width:640px">{s.offersH}</h2>{s.layout === 'cards'
+    ? <div class="grid g2" data-stagger>{s.offers.map(([h, d, l, i]) => <div class="hcard"><div class="shot"><Img n={i} sizes="240px" /></div><div><h3>{h}</h3><p>{d}</p><ul class="ticks">{l.map((x) => <li><Icon n="check" />{x}</li>)}</ul></div></div>)}</div>
+    : <div class="grid g2" data-stagger>{s.offers.map(([h, d]) => <div class="tile"><span class="dot lg"><Icon n={{ 'Digital transformation': 'chart', 'AI and data solutions': 'search', 'Operational efficiency analysis': 'clock' }[h] ?? 'users'} s={22} /></span><div><h3>{h}</h3><p>{d}</p></div></div>)}</div>}</section>}
+  <section class="band lav2"><div class="toolband"><div class="flow"><h2 data-split>{s.toolH}</h2><p class="lede">{s.toolSub}</p><Btn href={`/tools/${t.slug}/`}>{t.slug === 'research-scope' ? 'Try the Estimator' : 'Try the Calculator'}</Btn></div>
+    <div class="panel"><div class="row" style="justify-content:space-between"><h3>{r.chart.title}</h3><span class="small mag">Example figures</span></div><Chart chart={r.chart} h={190} /><div class="grid g2"><div class="stat"><span class="small">{r.a[0]}</span><b>{r.a[1]}</b></div><div class="stat"><span class="small">{r.b[0]}</span><b>{r.b[1]}</b></div></div></div></div></section>
+  {s.steps && <section class="band stack"><h2 data-split>{s.stepsH}</h2><Steps steps={s.steps} /></section>}
+  {stories.length > 0 && <section class="band stack"><h2 data-split>{s.storiesH}</h2><div class="grid g3" data-stagger>{stories.map((c) => <CaseCard c={c} />)}</div></section>}
+  <Cta title={s.cta} />
+</Base>

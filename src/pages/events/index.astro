@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Btn from '../../components/Btn.astro'; import Img from '../../components/Img.astro'; import Cta from '../../components/Cta.astro';
+import { events } from '../../data/site.js'; const n = events[0];
+---
+<Base title="Events, Summits & Webinars" desc="Webinars, roundtables and summits for founders, business leaders and public institutions.">
+  <Hero img="audience" size="tall" title="Learn, connect, and grow with the Celesta network" sub="Webinars, roundtables and summits for founders, business leaders and public institutions."><div slot="right" class="story glass" style="width:340px;flex:none;padding:28px;display:grid;gap:14px" data-hero-in><span class="small">Next event</span><b class="h3" style="color:#fff">{n.title}</b><span>{n.date}, {n.time} · {n.place}</span><Btn href={`/events/${n.slug}/`} v="accent">Register Now</Btn></div></Hero>
+  <section class="band stack" data-filters><div class="head" style="align-items:center"><h2 data-split>Upcoming</h2><div class="chips scroll" role="group" aria-label="Filter events">{[['all', 'All'], ['Webinar', 'Webinars'], ['Roundtable', 'Roundtables'], ['Summit', 'Summits']].map(([k, l], i) => <button class="chip" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}</div></div>
+    <div class="grid" data-items>{events.map((e) => <div class="evcard" data-cat={e.type}><div class="shot"><Img n={e.img} sizes="220px" /></div><div class="flow" style="gap:8px"><span class="pill">{e.type}</span><h3>{e.title}</h3><p>{e.date} · {e.time} · {e.place}</p></div><Btn href={`/events/${e.slug}/`}>Register Now</Btn></div>)}</div></section>
+  <Cta title="Meet the network between events" sub="Clients, founders and partners share updates and resources in the Client Community Space." first={['Join Community', '/community/']} />
+</Base>

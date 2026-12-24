@@ -1,0 +1,138 @@
+// ─────────────────────────────────────────────────────────────
+// Everything Celesta needs to confirm or change lives in this file.
+// null = not supplied yet. The site shows a [bracketed] note instead.
+// ─────────────────────────────────────────────────────────────
+export const site = {
+  name: 'Celesta',
+  email: 'info@celestaadvisory.com',
+  phone: null, // e.g. '+880 1X XX XXX XXX'
+  whatsapp: null, // digits only, e.g. '8801XXXXXXXXX'
+  hours: 'Sun–Thu, 10 AM – 6 PM',
+  address: 'House 11B, Road 30, Gulshan Ave, Dhaka, Bangladesh',
+  linkedin: 'https://www.linkedin.com/company/ontik-advisory',
+  facebook: 'https://www.facebook.com/ontikadvisory',
+  introVideo: null, // e.g. a YouTube embed link: 'https://www.youtube-nocookie.com/embed/ID'
+  // Paste a form service URL (Formspree, Basin, your own API…) and every form posts to it.
+  // While it is null, forms open a ready-written email to `email` instead.
+  formEndpoint: null,
+};
+
+export const nav = [
+  ['Home', '/'], ['About Us', '/about-us/'], ['Services', '/services/'], ['Case Studies', '/case-studies/'],
+  ['Insights', '/insights/'], ['Tools', '/tools/'], ['Events', '/events/'], ['Contact Us', '/contact-us/'],
+];
+
+export const segments = [
+  { key: 'startups', href: '/services/startups-ventures/', title: 'Startups & Ventures', short: 'Startups', img: 'startup', line: 'Get investor-ready and plan your next stage.' },
+  { key: 'smes', href: '/services/small-medium-businesses/', title: 'Small & Medium Businesses', short: 'SME', img: 'sme', line: 'Improve operations, finance, and growth systems.' },
+  { key: 'enterprises', href: '/services/enterprises-corporations/', title: 'Enterprises & Corporations', short: 'Enterprises', img: 'enterprise', line: 'Use digital, AI, and data to work smarter.' },
+  { key: 'government', href: '/services/government-development-organizations/', title: 'Government & Development', short: 'Government & Development', img: 'government', line: 'Design research and impact programmes with evidence.' },
+];
+
+export const services = [
+  { title: 'Business Readiness & Fundraising', line: 'Prepare your business model, pitch, and funding path.', img: 'startup', href: segments[0].href, for: ['Startups', 'SMEs'] },
+  { title: 'Operations & BPO', line: 'Build smoother processes, finance support, and scalable operations.', img: 'sme', href: segments[1].href, for: ['SMEs', 'Enterprises'] },
+  { title: 'Digital, AI & Data', line: 'Use technology and data to improve decisions and efficiency.', img: 'enterprise', href: segments[2].href, for: ['Enterprises', 'Government'] },
+  { title: 'Research & Impact', line: 'Understand markets, communities, and programme results with evidence.', img: 'government', href: segments[3].href, for: ['Government'] },
+];
+
+export const logos = [['l1', 'Inovace Technologies'], ['l2', 'Homerun'], ['l5', 'Paperless'], ['l6', 'FitMate'], ['l-lazychat', 'LazyChat'], ['l-ontik', 'Ontik Technology'], ['l-friendpay', 'FriendPay'], ['l3', 'Bangla Shikhi'], ['l4', 'Checkbox']];
+
+export const steps = [
+  ['Book a Consultation', 'Choose a 30-minute slot inside the website.'],
+  ['Discuss Fit', 'Share your goals, challenge, and timeline.'],
+  ['Build the Plan', 'Agree on scope, priorities, and next steps.'],
+  ['Execute & Improve', 'Work with Celesta and track progress.'],
+];
+
+export const process4 = [
+  ['Discovery Call', 'We discuss your goals, challenge and timeline.'],
+  ['Assessment & Requirement Mapping', 'We review how things work today and what you need.'],
+  ['Scope Definition & Planning', 'We agree the plan, priorities, team and schedule.'],
+  ['Execution & Ongoing Support', 'We do the work with your team and track progress.'],
+];
+
+export const faqs = [
+  ['Who can work with Celesta?', 'Startups, SMEs, enterprises, and government or development organisations.'],
+  ['What happens in the first consultation?', 'We discuss your goals, current challenge, and whether Celesta is the right fit.'],
+  ['I have a general question. Where should I go?', 'Use Contact Us for general questions. Use Work With Celesta for project or partnership interest.'],
+  ['Can I book online?', 'Yes. Choose a 30-minute consultation slot directly inside the website.'],
+];
+
+export const team = [
+  { slug: 'radin-ahmed', name: 'Radin Ahmed', role: 'Chief Executive Officer', img: 'radin', linkedin: 'https://www.linkedin.com/in/radin-ahmed/',
+    intro: 'Radin leads Celesta, a Dhaka-based advisory firm that helps startups, SMEs, enterprises and public institutions with strategy, finance, operations and digital change.',
+    bio: ['As Chief Executive Officer, Radin leads a team that brings together research, strategy and execution. Celesta works alongside founders and leadership teams, asks the right questions and helps turn a vision into a structured path forward.', 'The firm’s fundraising work covers market research, financial models, business plans and investor pitch decks. FitMate, Tipsoi and LazyChat have all raised investment with Celesta’s support.'] },
+  { slug: 'tanvir-mahmud', name: 'Tanvir Mahmud', role: 'Chief Operating Officer', img: 'tanvir', linkedin: 'https://www.linkedin.com/in/tanvir-mahmud-5285031a9/' },
+  { slug: 'aysha-sobhan', name: 'Aysha Sobhan', role: 'Business Consultant', img: 'aysha', linkedin: 'https://www.linkedin.com/in/aysha-sobhan-97813b1a7/' },
+  { slug: 'rabiul-islam', name: 'Rabiul Islam', role: 'Business Consultant', img: 'rabiul', linkedin: 'https://www.linkedin.com/in/rabiulislam-buet/' },
+  { slug: 'anika-tasnim', name: 'Anika Tasnim', role: 'Business Analyst', img: 'anika', linkedin: 'https://www.linkedin.com/in/anika-tasnim-194906207/' },
+];
+
+const D = ['Market research report', 'Financial model', 'Investor journey map', 'Business plan', 'Investment teaser', 'Investor pitch deck'];
+export const cases = [
+  { slug: 'fitmate', segment: 'startups', client: 'FitMate', img: 'fitmate', title: 'FitMate’s Second Wind: Reinventing the Narrative to Raise Bigger', sub: 'How a gym-access startup changed its business model and still raised institutional funding.',
+    problem: 'A new business model needed a new investor story.', work: 'Research, financial model, plan and pitch deck.', result: 'Secured $2M in institutional investment.',
+    figure: '$2M', figureNote: 'secured in institutional investment', service: 'Fundraising support', duration: '3 months, then a second engagement', deliverables: D,
+    long: ['FitMate brings gyms together under one subscription. Celesta first prepared its investor materials for early-stage funding. Six months later the founders redefined the business model, so the original story no longer fitted.', 'Our team ran new workshops, repeated the market analysis for the new customer segments and rebuilt the financial model, investor journey, business plan, teaser and pitch deck from scratch.', 'FitMate raised institutional funding, giving it the runway to expand operations and improve the platform.'] },
+  { slug: 'tipsoi', segment: 'startups', client: 'Tipsoi', img: 'tipsoi', title: 'Tipsoi’s Strategic Leap: From Vision to $100K Backing', sub: 'How a biometric workforce startup prepared for international investment.',
+    problem: 'Strong product, but no clear route to early-stage funding.', work: 'Strategy sessions, research, financial model and pitch deck.', result: 'Joined Accelerating Asia 2025 and secured $100K.',
+    figure: '$100K', figureNote: 'secured as part of the Accelerating Asia 2025 Cohort', service: 'Fundraising support', duration: '3.5 months', deliverables: ['Strategic support', ...D],
+    long: ['Tipsoi offers AI-powered attendance and productivity tracking for large organisations. The product and technology were strong, but the founders needed support to navigate early-stage funding and position the company for international investors.', 'Celesta ran strategy sessions and workshops with the founding team. Together they refined the business model, the go-to-market approach and the way the product makes money. Those decisions shaped the research, the financial model and every investor document.', 'Tipsoi was accepted into the Accelerating Asia 2025 Cohort and secured $100,000 in investment. The team also gained access to mentorship and a base for further fundraising.'],
+    quote: ['Their strategic guidance and investor-ready support helped us get selected for Accelerating Asia Cohort 11.', 'Kazi Fahmid Hasan', 'Asst. Manager, Business Development, Inovace Technologies'] },
+  { slug: 'lazychat', segment: 'startups', client: 'LazyChat', img: 'lazychat', title: 'From Concept to Capital: LazyChat’s Investor-Ready Transformation', sub: 'How an AI customer support startup met the expectations of US angel investors.',
+    problem: 'Documents fell short of what US angel investors expect.', work: 'Fundraising support from strategy through to materials.', result: 'Secured $50K in angel investment from the US.',
+    figure: '$50K', figureNote: 'secured from a US-based angel investor', service: 'Fundraising support and advisory', duration: '3 months, then ongoing advice', deliverables: D,
+    long: ['LazyChat provides AI-powered customer support for social commerce businesses. It wanted to raise early capital from US angel investors, but its documents and financial model did not meet international standards.', 'Celesta defined the fundraising story, sized the market, built a three-scenario financial model and advised on US incorporation and investment instruments. We then created the plan, teaser and pitch deck.', 'LazyChat secured $50,000 from a US-based angel investor and completed its US incorporation. Celesta continues to tailor its investor materials as it works towards a seed round.'] },
+];
+export const caseFilters = [['all', 'All'], ['startups', 'Startups'], ['smes', 'SMEs'], ['enterprises', 'Enterprises'], ['government', 'Government & Development']];
+
+export const articles = [
+  { slug: 'pitch-deck-design-investors-read', title: 'How to Design a Pitch Deck Investors Will Read', topic: 'Fundraising', read: 5, date: '2025-02-24', img: 'pitch', author: null,
+    lede: 'What to include, what to leave out and how to tell a clear story in a few slides.',
+    intro: 'Your pitch deck is the first impression most investors get. Many fall flat because the message is unclear or the design does not hold attention, not because the idea is weak.',
+    body: [
+      { h: 'Start with a story that sticks', p: ['Open with the problem and why it matters. Investors back a problem worth solving, so explain the pain point before you explain the product.'] },
+      { h: 'Use a structure investors expect', p: ['A familiar order helps investors find what they need. Each slide has one job, and together they lead to a meeting.'], slides: ['Cover', 'Problem', 'Solution', 'Market', 'Product', 'Business model', 'Go-to-market', 'Traction', 'Team', 'Financials', 'The ask'] },
+      { h: 'Design for skimming, not reading', p: ['You have seconds to make an impression on each slide.'], l: ['Keep to one core idea per slide', 'Use large type, bold headlines and clear visuals', 'Show growth with a graph, not a spreadsheet', 'Use two or three brand colours with strong contrast'] },
+      { h: 'Show momentum, and why now', p: ['Traction shows that the idea works and the team can deliver. Before revenue, show prototype tests, user interviews or waitlist numbers.', 'Then explain why now is the right time. A change in the market, a new regulation or a new technology can make your solution timely.'] },
+      { h: 'Make the ask clear', p: ['Finish with the amount you are raising and what you will do with it.'], l: ['The amount you are raising', 'How you will use the funds', 'The milestones you aim to reach'] },
+    ] },
+  { slug: 'startup-fundraising-checklist', title: 'The Startup Fundraising Checklist: What Investors Expect', topic: 'Fundraising', read: 5, date: '2025-02-08', img: 'table', author: 'aysha-sobhan',
+    lede: 'Five documents to prepare before you approach investors, and the red flags they notice first.',
+    intro: 'Investors assess the business behind the product. They want to know whether the market is growing, whether the team can deliver and whether the financial assumptions hold up.',
+    body: [
+      { h: 'Financial model', p: ['A solid model tells the story of your business in numbers. It should cover:'], l: ['Revenue forecasts based on clear assumptions', 'Customer acquisition cost, burn rate and runway', 'Profit and loss, balance sheet and cash flow', 'Hiring and resource plans'] },
+      { h: 'Investment strategy and roadmap', p: ['Explain why you are raising now, who you are raising from and how the money creates value.'], l: ['Funding vehicle, such as equity, SAFE or convertible note', 'Cap table and dilution scenarios', 'Use of funds tied to milestones', 'Exit strategy and expected return'] },
+      { h: 'Business plan', p: ['The pitch deck highlights. The business plan proves. Include your market analysis, competitors, go-to-market plan, pricing and operational milestones.'] },
+      { h: 'Investment teaser', p: ['A one-page summary can decide whether an investor takes the meeting. Keep it to the company, the problem and solution, key traction, the amount you are raising and the next step.'] },
+      { h: 'Pitch deck', p: ['The deck should flow and show that you are in control of the story. Everything in it should agree with your model and plan.'] },
+      { h: 'Red flags investors notice', p: ['Avoid these problems, however strong your pitch seems.'], l: ['Vague descriptions of how funds will be used', 'Optimistic projections with no basis', 'No clear valuation or return logic', 'Market risks or competitors left out'] },
+    ] },
+];
+
+// Set `file` to a path in /public (for example '/files/report.pdf') to turn "Request" into "Download".
+export const resources = [
+  { type: 'Report', title: '[Report title]', topic: '[Topic]', ext: 'PDF', file: null, featured: true, text: '[Two sentences on what the report covers and who should read it.]' },
+  { type: 'Report', title: '[Report title]', topic: '[Topic]', ext: 'PDF', file: null },
+  { type: 'Guide', title: '[Fundraising guide title]', topic: 'Fundraising', ext: 'PDF', file: null },
+  { type: 'Template', title: '[Financial model template title]', topic: 'Finance', ext: 'XLSX', file: null },
+  { type: 'Template', title: '[Process map template title]', topic: 'Operations', ext: 'XLSX', file: null },
+];
+
+export const events = [
+  { slug: 'webinar', type: 'Webinar', title: '[Webinar title]', date: '[Date]', time: '[Time]', place: 'Online', img: 'pitch' },
+  { slug: 'roundtable', type: 'Roundtable', title: '[Roundtable title]', date: '[Date]', time: '[Time]', place: 'Dhaka', img: 'government' },
+  { slug: 'summit', type: 'Summit', title: '[Summit title]', date: '[Date]', time: '[Time]', place: '[Venue]', img: 'office' },
+];
+
+// Source: LightCastle Partners, Bangladesh Startup Investments Reports (2025 review and first half of 2025)
+export const market = {
+  source: 'https://lightcastlepartners.com/insights/2026/01/startup-investments-report-2025-yir/',
+  rows: [
+    { label: '2024', funding: 42, deals: 41, avg: 1.0, top: 'Not listed in source' },
+    { label: '2025', funding: 124, deals: 12, avg: 10.3, top: 'SILQ Group, $110M' },
+    { label: '2025 without SILQ', funding: 14, deals: 11, avg: 1.3, top: 'Not listed in source' },
+  ],
+  rounds: [['Merger and acquisition', 110, '$110M'], ['Series B and later', 4.5, '$4.5M'], ['Seed', 4.2, '$4.2M'], ['Pre-seed', 0.06, '$0.06M']],
+};

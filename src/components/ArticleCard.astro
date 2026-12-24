@@ -1,0 +1,5 @@
+---
+import Img from './Img.astro';
+const { href, img, meta, title, cat } = Astro.props;
+---
+<a class="pic" href={href} data-cat={cat}><div class="shot" style="height:250px"><Img n={img} /></div><div class="in"><span class="small mag">{meta}</span><h3 class="h4">{title}</h3></div></a>
