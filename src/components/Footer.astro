@@ -1,0 +1,19 @@
+---
+import { site, segments } from '../data/site.js'; import Btn from './Btn.astro'; import Icon from './Icon.astro'; import Img from './Img.astro';
+const cols = [
+  ['Company', [['About Us', '/about-us/'], ['Case Studies', '/case-studies/'], ['Events, Summits & Webinars', '/events/'], ['Client Community Space', '/community/'], ['Work With Celesta', '/work-with-celesta/']]],
+  ['Services', segments.map((s) => [s.title, s.href])],
+  ['Resources', [['Insights Hub', '/insights/'], ['Resources & Downloads', '/insights/resources/'], ['Market Dashboard', '/insights/market-dashboard/'], ['Tools & Calculators', '/tools/']]],
+];
+const social = [['LinkedIn', site.linkedin, 'M4 9.5h3.4V20H4V9.5ZM5.7 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM10 9.5h3.2v1.45c.6-1 1.75-1.75 3.35-1.75 3.1 0 3.95 1.95 3.95 4.9V20h-3.4v-5.3c0-1.45-.35-2.55-1.7-2.55-1.45 0-2 1.05-2 2.55V20H10V9.5Z'], ['Facebook', site.facebook, 'M13.6 21v-7.7h2.7l.45-3.2H13.6V8.05c0-.95.3-1.55 1.6-1.55h1.7V3.65A21 21 0 0 0 14.4 3.5c-2.5 0-4.15 1.5-4.15 4.3v2.3H7.5v3.2h2.75V21h3.35Z']];
+---
+<footer class="site-foot">
+  <div class="foot-top">
+    <div class="foot-lead"><a class="logo" href="/" aria-label="Celesta home"><Img n="logo-white" alt="" /></a><p class="foot-line">Clear advice for your next move.</p><p>We help startups, SMEs, enterprises and public institutions turn complex questions into clear action.</p><Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn></div>
+    {cols.map(([h, ls]) => <div><h2>{h}</h2><ul>{ls.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul></div>)}
+    <div><h2>Contact</h2><ul><li><a href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</a></li>{site.phone && <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>}<li><span>{site.address}</span></li><li><span>{site.hours}</span></li><li><a href="/contact-us/">Contact Us</a></li></ul></div>
+  </div>
+  <div class="foot-mid"><div class="foot-social"><span>Follow Celesta</span>{social.map(([l, u, d]) => <a href={u} aria-label={`Celesta on ${l}`} rel="noopener" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={d} /></svg></a>)}</div><p class="foot-place">Dhaka, Bangladesh</p></div>
+  <div class="foot-end"><span>© {new Date().getFullYear()} Celesta. All rights reserved.</span><a href="/privacy-policy/">Privacy Policy</a></div>
+  <div class="wordmark" aria-hidden="true" data-wordmark><p>{[...'Celesta'].map((c) => <span>{c}</span>)}</p></div>
+</footer>

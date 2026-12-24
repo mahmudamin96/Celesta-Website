@@ -42,6 +42,9 @@ export async function initMotion() {
   $$('[data-qslide].on').forEach((el) => quote(el, { scrollTrigger: { trigger: el, start: 'top 75%', once: true } }));
   $$('[data-quotes]').forEach((r) => { if ($$('[data-qslide]', r).length === 1) gsap.from(r.querySelector('[data-qline]'), { scaleX: 0, duration: 1.6, ease: 'power2.inOut', scrollTrigger: { trigger: r, start: 'top 55%', once: true } }); });
 
+  // Footer name rises letter by letter as the page ends
+  $$('[data-wordmark]').forEach((w) => gsap.from(w.querySelectorAll('span'), { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.06, clearProps: 'transform', scrollTrigger: { trigger: w, start: 'top 98%', once: true } }));
+
   // 5. Numbers count, charts grow
   $$('[data-count]').forEach((el) => {
     const { count, pre = '', post = '' } = el.dataset, dp = (count.split('.')[1] ?? '').length, o = { v: 0 }, end = el.textContent;

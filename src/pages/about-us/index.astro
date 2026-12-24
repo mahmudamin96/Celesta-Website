@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Btn from '../../components/Btn.astro'; import Img from '../../components/Img.astro'; import Icon from '../../components/Icon.astro'; import Cta from '../../components/Cta.astro';
-import { team, advisors } from '../../data/site.js';
+import Advisor from '../../components/Advisor.astro'; import { team, advisors } from '../../data/site.js';
 const [lead, ...rest] = team;
 const val = [['Transparent', 'You always know where you stand, what we are doing and why it matters.', 'chat'], ['Empathetic', 'We adapt to your context, challenges and goals instead of using a generic framework.', 'user'], ['Insightful', 'Our recommendations are grounded in research, data and market understanding.', 'search'], ['Partner-driven', 'We work with your team on strategy, execution and decisions over the long term.', 'users']];
 const how = [['Research first', 'We start with evidence about your market, customers and numbers before we recommend anything.', 'search'], ['Work alongside you', 'We join your team’s conversations and build the plan with the people who will use it.', 'users'], ['Stay until it runs', 'We support the rollout, track progress and adjust the plan when something changes.', 'chart']];
@@ -29,7 +29,7 @@ const how = [['Research first', 'We start with evidence about your market, custo
 
   <section class="band stack people"><div class="head"><div><h2 data-split>Meet the people behind the advice</h2><p class="lede">Work with advisors who understand business, finance, operations, digital change, and research.</p></div></div>
     <div class="grid g4" data-stagger>{rest.map((p) => <a class="face" href={`/about-us/${p.slug}/`}><Img n={p.img} alt={`Portrait of ${p.name}`} sizes="(max-width:820px) 100vw, 25vw" /><span class="plate"><span><b class="h4">{p.name}</b><span class="small">{p.role}</span></span><span class="dot pink"><Icon n="go" /></span></span></a>)}</div>
-    <div class="advisors"><h3>Our advisors</h3><ul data-stagger>{advisors.map((n) => <li>{n}</li>)}</ul></div></section>
+    <div class="advisors"><h3>Our advisors</h3><ul data-stagger>{advisors.map((a) => <li><Advisor a={a} /></li>)}</ul></div></section>
 
   <section class="band plum dark stack"><div class="head"><div><h2 data-split>How we work with you</h2><p class="lede">Three habits keep every project focused, shared and measurable.</p></div><Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn></div>
     <ol class="grid g3 process" data-stagger>{how.map(([t, d, i], n) => <li class="tile"><div class="top"><span class="num">{n + 1}</span><span class="dot pink"><Icon n={i} /></span></div><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol></section>

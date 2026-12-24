@@ -66,7 +66,14 @@ export const faqs = [
 ];
 
 // Outside advisors, as listed on celestaadvisory.com/about-us
-export const advisors = ['Mahmuda Islam', 'Farjad Ahmed', 'Tahmeed Abdullah', 'Anis Rahman', 'Md. Mubir Mahmud Chowdhury'];
+// Optional for each: img (photo name in public/img), pos (which part of the photo to centre), link (LinkedIn page) and a fuller role. Cards show initials until img is set.
+export const advisors = [
+  { name: 'Mahmuda Islam', role: 'Advisor', img: 'mahmuda', pos: '60% 0', link: 'https://www.linkedin.com/in/mahmuda-islam-b5164b161/' },
+  { name: 'Farjad Ahmed', role: 'Advisor', img: 'farjad', pos: '72% 0', link: 'https://www.linkedin.com/in/a-farjad-ahmed-63807b34/' },
+  { name: 'Tahmeed Abdullah', role: 'Advisor', img: 'tahmeed', pos: '47% 0', link: 'https://www.linkedin.com/in/muhammad-tahmeed-abdullah/' },
+  { name: 'Anis Rahman', role: 'Advisor', img: 'anis', pos: '55% 0', link: 'https://www.linkedin.com/in/anisrahman/' },
+  { name: 'Md. Mubir Mahmud Chowdhury', role: 'Advisor', img: 'mubir', pos: '47% 0', link: 'https://www.linkedin.com/in/mubir/' },
+];
 
 export const team = [
   { slug: 'radin-ahmed', name: 'Radin Ahmed', role: 'Chief Executive Officer', img: 'radin', linkedin: 'https://www.linkedin.com/in/radin-ahmed/',

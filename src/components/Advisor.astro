@@ -1,0 +1,10 @@
+---
+// Advisor card in the team card style. Shows initials until a photo is added in src/data/site.js.
+import Img from './Img.astro'; import Icon from './Icon.astro';
+const { a } = Astro.props;
+const words = a.name.split(' ').filter((w) => !/\.$/.test(w)), initials = words[0][0] + words.at(-1)[0];
+const Tag = a.link ? 'a' : 'div';
+const wave = 'M-66 424C22 424 22 310 110 310S198 424 285 424 373 310 461 310 549 424 636 424 724 310 812 310 900 424 988 424V922C900 922 900 808 812 808S724 922 636 922 549 808 461 808 373 922 285 922 198 808 110 808 22 922-66 922Z';
+---
+<Tag class="face advisor" href={a.link} target={a.link ? '_blank' : undefined} rel={a.link ? 'noopener' : undefined} aria-label={a.link ? `${a.name}, ${a.role}, on LinkedIn (opens in a new tab)` : undefined}>{a.img ? <Img n={a.img} alt={`Portrait of ${a.name}`} style={a.pos && `object-position: ${a.pos}`} />
+  : <svg class="wave" viewBox="0 0 922 1152" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="922" height="1152" fill="#E1DEF1" /><path d={wave} fill="#4D2977" /><text x="461" y="706" text-anchor="middle">{initials}</text></svg>}<span class="plate"><span><b class="h4">{a.name}</b><span class="small">{a.role}</span></span>{a.link && <span class="dot pink"><Icon n="go" /></span>}</span></Tag>

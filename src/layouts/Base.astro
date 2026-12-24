@@ -1,12 +1,12 @@
 ---
 import '@fontsource/poppins/latin-400.css'; import '@fontsource/poppins/latin-500.css'; import '@fontsource/work-sans/latin-400.css'; import '@fontsource/work-sans/latin-500.css';
 import '../styles/global.css';
-import { site, nav, segments } from '../data/site.js'; import Btn from '../components/Btn.astro'; import Icon from '../components/Icon.astro'; import Img from '../components/Img.astro'; import WhatsApp from '../components/WhatsApp.astro'; import Chat from '../components/Chat.astro';
+import { site, nav, segments } from '../data/site.js'; import Btn from '../components/Btn.astro'; import Icon from '../components/Icon.astro'; import Img from '../components/Img.astro'; import WhatsApp from '../components/WhatsApp.astro'; import Chat from '../components/Chat.astro'; import Footer from '../components/Footer.astro'; import { tools } from '../data/tools.js';
 const { title, desc, type = 'website', image = '/img/og.jpg', schema, noindex = false } = Astro.props;
 const path = Astro.url.pathname; const url = new URL(path, Astro.site); const full = title ? `${title} | Celesta` : 'Celesta | Clear, research-backed business advice';
 const cur = (h) => (h === '/' ? path === '/' : path.startsWith(h)) ? 'page' : undefined;
 const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Celesta', url: Astro.site.href, email: site.email, telephone: site.phone || undefined, logo: new URL('/img/logo-color.webp', Astro.site).href, address: { '@type': 'PostalAddress', streetAddress: 'House 11B, Road 30, Gulshan Ave', addressLocality: 'Dhaka', addressCountry: 'BD' }, sameAs: [site.linkedin, site.facebook] };
-const cols = [['Company', [['About Us', '/about-us/'], ['Case Studies', '/case-studies/'], ['Events, Summits & Webinars', '/events/'], ['Contact Us', '/contact-us/']]], ['Services', segments.map((s) => [s.title, s.href])], ['Resources', [['Insights Hub', '/insights/'], ['Resources & Downloads', '/insights/resources/'], ['Market Dashboard', '/insights/market-dashboard/'], ['Tools & Calculators', '/tools/']]], ['Start here', [['Book a Consultation', '/book-a-consultation/'], ['Work With Celesta', '/work-with-celesta/'], ['Client Community Space', '/community/']]]];
+const drops = { '/services/': { label: 'services', all: 'All services', items: segments.map((x) => [x.title, x.line, x.href]) }, '/tools/': { label: 'tools', all: 'All tools', items: tools.map((x) => [x.title, x.line, `/tools/${x.slug}/`]) } };
 ---
 <!doctype html>
 <html lang="en">
@@ -22,17 +22,15 @@ const cols = [['Company', [['About Us', '/about-us/'], ['Case Studies', '/case-s
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head" data-head>
     <a class="logo" href="/" aria-label="Celesta home"><Img n="logo-white" eager alt="" /></a>
-    <nav aria-label="Main"><ul>{nav.map(([l, h]) => h === '/services/'
-      ? <li class="has-sub"><a href={h} aria-current={cur(h)}>{l}</a><button type="button" aria-expanded="false" aria-label="Show services"><Icon n="down" s={14} w={2.2} /></button><ul class="sub">{segments.map((s) => <li><a href={s.href}>{s.title}</a></li>)}</ul></li>
+    <nav aria-label="Main"><ul>{nav.map(([l, h]) => drops[h]
+      ? <li class="has-sub"><a href={h} aria-current={cur(h)}>{l}</a><button type="button" aria-expanded="false" aria-label={`Show ${drops[h].label}`}><Icon n="down" s={14} w={2.2} /></button><div class="sub"><ul>{drops[h].items.map(([t, d, u]) => <li><a href={u} aria-current={path === u ? 'page' : undefined}><b>{t}</b><span>{d}</span></a></li>)}</ul><a class="sub-all" href={h}>{drops[h].all}<Icon n="go" s={16} /></a></div></li>
       : <li><a href={h} aria-current={cur(h)}>{l}</a></li>)}</ul></nav>
     <div class="head-end"><WhatsApp v="head" /><Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn></div>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span><i></i><i></i></span></button>
   </header>
-  <div class="menu" id="menu" data-lenis-prevent><nav aria-label="Mobile"><ul>{nav.map(([l, h]) => <li><a href={h} aria-current={cur(h)}>{l}</a>{h === '/services/' && <ul>{segments.map((s) => <li><a href={s.href}>{s.title}</a></li>)}</ul>}</li>)}</ul></nav><div class="menu-end"><Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn><WhatsApp v="menu" /></div></div>
+  <div class="menu" id="menu" data-lenis-prevent><nav aria-label="Mobile"><ul>{nav.map(([l, h]) => <li><a href={h} aria-current={cur(h)}>{l}</a>{drops[h] && <ul>{drops[h].items.map(([t, , u]) => <li><a href={u}>{t}</a></li>)}</ul>}</li>)}</ul></nav><div class="menu-end"><Btn href="/book-a-consultation/" v="accent">Book a Consultation</Btn><WhatsApp v="menu" /></div></div>
   <main id="main"><slot /></main>
-  <footer class="site-foot"><div class="foot-top"><div><a class="logo" href="/" aria-label="Celesta home"><Img n="logo-white" alt="" /></a><p>Clear, research-backed advice for startups, SMEs, enterprises and public institutions.</p><p class="small">House 11B, Road 30, Gulshan Ave<br />Dhaka, Bangladesh<br /><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
-    {cols.map(([h, ls]) => <div><h2>{h}</h2><ul>{ls.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul></div>)}</div>
-    <div class="foot-end"><span>© {new Date().getFullYear()} Celesta</span><div><a href="/privacy-policy/">Privacy Policy</a><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a><a href={site.facebook} rel="noopener" target="_blank">Facebook</a></div></div></footer>
+  <Footer />
   <WhatsApp v="float" />
   <Chat />
   <script>import '../scripts/main.js';</script>

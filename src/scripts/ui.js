@@ -11,7 +11,7 @@ export function initUi() {
   menu.addEventListener('click', (e) => e.target.closest('a') && setMenu(false));
   matchMedia('(min-width: 1181px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
-  // Services submenu for keyboard and touch
+  // Services and Tools dropdowns for keyboard and touch
   $$('.has-sub').forEach((li) => {
     const b = $('button', li), set = (on) => { li.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
     b.addEventListener('click', () => set(!li.classList.contains('open')));
