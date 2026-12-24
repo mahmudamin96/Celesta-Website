@@ -18,6 +18,8 @@ await Promise.all(Object.entries(A).map(async ([k, [p, w, t = 0, b = 1]]) => {
     const r = await fetch(base + p); if (!r.ok) throw r.status;
     let s = sharp(Buffer.from(await r.arrayBuffer())); const m = await s.metadata();
     if (t || b < 1) s = sharp(await s.extract({ left: 0, top: Math.round(m.height * t), width: m.width, height: Math.round(m.height * (b - t)) }).toBuffer());
+    // Portrait cut-outs stop at different heights. One shared 4:5 crop ends above every cut, so nobody floats in the frame.
+    if (['radin', 'tanvir', 'aysha', 'rabiul', 'anika'].includes(k)) { const h = Math.round(m.height * .853), cw = Math.round(h * .8); s = sharp(await s.extract({ left: Math.round((m.width - cw) / 2), top: 0, width: cw, height: h }).toBuffer()); }
     if (/^l(\d|-)|^logo/.test(k)) s = sharp(await s.trim().toBuffer());
     const o = await s.clone().resize({ width: w, withoutEnlargement: true }).webp({ quality: 80 }).toFile(`public/img/${k}.webp`);
     man[k] = { w: o.width, h: o.height };
