@@ -1,6 +1,6 @@
 ---
 import Img from './Img.astro'; import Icon from './Icon.astro'; import { quotes } from '../data/site.js';
-const list = quotes.filter((q) => q.ready || import.meta.env.DEV), many = list.length > 1, two = (n) => String(n).padStart(2, '0');
+const list = quotes.filter((q) => q.ready), many = list.length > 1, two = (n) => String(n).padStart(2, '0');
 ---
 <section class="band quotes dark" aria-labelledby="quotes-h" data-quotes>
   <div class="qpanel">

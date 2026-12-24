@@ -5,14 +5,15 @@
 export const site = {
   name: 'Celesta',
   email: 'info@celestaadvisory.com',
-  phone: null, // e.g. '+880 1X XX XXX XXX'
-  whatsapp: '+880 1000 000000', // SAMPLE NUMBER, does not reach anyone. Replace it with Celesta's real WhatsApp number before launch
+  phone: '+880 1612 345678', // SAMPLE, replace before launch
+  whatsapp: '+880 1612 345678', // SAMPLE, replace before launch (with country code)
   whatsappText: 'Hello Celesta, I would like to talk about my business.', // message ready to send when the chat opens
   hours: 'Sun–Thu, 10 AM – 6 PM',
   openDays: [0, 1, 2, 3, 4], openFrom: 10, openTo: 18, // same hours for the chat window, Dhaka time (0 = Sunday)
   address: 'House 11B, Road 30, Gulshan Ave, Dhaka, Bangladesh',
   linkedin: 'https://www.linkedin.com/company/ontik-advisory',
   facebook: 'https://www.facebook.com/ontikadvisory',
+  privacyDate: '1 January 2027', privacySample: true, // SAMPLE DATE: set the real effective date, then remove privacySample
   introVideo: null, // e.g. a YouTube embed link: 'https://www.youtube-nocookie.com/embed/ID'
   // Paste a form service URL (Formspree, Basin, your own API…) and every form posts to it.
   // While it is null, forms open a ready-written email to `email` instead.
@@ -20,7 +21,7 @@ export const site = {
 };
 export const waBase = site.whatsapp ? `https://wa.me/${String(site.whatsapp).replace(/\D/g, '')}` : null;
 export const waLink = waBase && `${waBase}?text=${encodeURIComponent(site.whatsappText)}`;
-if (import.meta.env?.PROD && import.meta.env.SSR && /1000\D*000000$/.test(site.whatsapp ?? '')) console.warn('\n[Celesta] WhatsApp is still using the sample number. Set `whatsapp` in src/data/site.js before launch.\n');
+if (import.meta.env?.PROD && import.meta.env.SSR && [site.phone, site.whatsapp].some((n) => /1612\D*345678$/.test(n ?? ''))) console.warn('\n[Celesta] The phone or WhatsApp number is still the sample. Set `phone` and `whatsapp` in src/data/site.js before launch.\n');
 
 export const nav = [
   ['Home', '/'], ['About Us', '/about-us/'], ['Services', '/services/'], ['Case Studies', '/case-studies/'],
@@ -71,10 +72,14 @@ export const team = [
   { slug: 'radin-ahmed', name: 'Radin Ahmed', role: 'Chief Executive Officer', img: 'radin', linkedin: 'https://www.linkedin.com/in/radin-ahmed/',
     intro: 'Radin leads Celesta, a Dhaka-based advisory firm that helps startups, SMEs, enterprises and public institutions with strategy, finance, operations and digital change.',
     bio: ['As Chief Executive Officer, Radin leads a team that brings together research, strategy and execution. Celesta works alongside founders and leadership teams, asks the right questions and helps turn a vision into a structured path forward.', 'The firm’s fundraising work covers market research, financial models, business plans and investor pitch decks. FitMate, Tipsoi and LazyChat have all raised investment with Celesta’s support.'] },
-  { slug: 'tanvir-mahmud', name: 'Tanvir Mahmud', role: 'Chief Operating Officer', img: 'tanvir', linkedin: 'https://www.linkedin.com/in/tanvir-mahmud-5285031a9/' },
-  { slug: 'aysha-sobhan', name: 'Aysha Sobhan', role: 'Business Consultant', img: 'aysha', linkedin: 'https://www.linkedin.com/in/aysha-sobhan-97813b1a7/' },
-  { slug: 'rabiul-islam', name: 'Rabiul Islam', role: 'Business Consultant', img: 'rabiul', linkedin: 'https://www.linkedin.com/in/rabiulislam-buet/' },
-  { slug: 'anika-tasnim', name: 'Anika Tasnim', role: 'Business Analyst', img: 'anika', linkedin: 'https://www.linkedin.com/in/anika-tasnim-194906207/' },
+  { slug: 'tanvir-mahmud', name: 'Tanvir Mahmud', role: 'Chief Operating Officer', img: 'tanvir', linkedin: 'https://www.linkedin.com/in/tanvir-mahmud-5285031a9/',
+    sampleBio: true, bio: ['As Chief Operating Officer, Tanvir looks after how Celesta’s projects run, from planning and team workload to delivery and follow-up.', 'Clients can talk to Tanvir about project timelines, how our teams work together and ways to improve day-to-day operations.'] },
+  { slug: 'aysha-sobhan', name: 'Aysha Sobhan', role: 'Business Consultant', img: 'aysha', linkedin: 'https://www.linkedin.com/in/aysha-sobhan-97813b1a7/',
+    sampleBio: true, bio: ['As a Business Consultant, Aysha works with clients to understand their goals and turn them into practical plans. Aysha also writes for Celesta Insights, including our startup fundraising checklist.', 'Clients can talk to Aysha about preparing for investors, business planning and the documents a fundraising round needs.'] },
+  { slug: 'rabiul-islam', name: 'Rabiul Islam', role: 'Business Consultant', img: 'rabiul', linkedin: 'https://www.linkedin.com/in/rabiulislam-buet/',
+    sampleBio: true, bio: ['As a Business Consultant, Rabiul works with clients to find what is slowing a business down and agree on clear next steps.', 'Clients can talk to Rabiul about business planning, process improvement and getting ready for growth.'] },
+  { slug: 'anika-tasnim', name: 'Anika Tasnim', role: 'Business Analyst', img: 'anika', linkedin: 'https://www.linkedin.com/in/anika-tasnim-194906207/',
+    sampleBio: true, bio: ['As a Business Analyst, Anika supports client projects with research and analysis, so that recommendations rest on evidence.', 'Clients can talk to Anika about market research, data analysis and what the numbers mean for their next decision.'] },
 ];
 
 const D = ['Market research report', 'Financial model', 'Investor journey map', 'Business plan', 'Investment teaser', 'Investor pitch deck'];
@@ -93,7 +98,7 @@ export const cases = [
     figure: '$50K', figureNote: 'secured from a US-based angel investor', service: 'Fundraising support and advisory', duration: '3 months, then ongoing advice', deliverables: D,
     long: ['LazyChat provides AI-powered customer support for social commerce businesses. It wanted to raise early capital from US angel investors, but its documents and financial model did not meet international standards.', 'Celesta defined the fundraising story, sized the market, built a three-scenario financial model and advised on US incorporation and investment instruments. We then created the plan, teaser and pitch deck.', 'LazyChat secured $50,000 from a US-based angel investor and completed its US incorporation. Celesta continues to tailor its investor materials as it works towards a seed round.'] },
 ];
-// Client quotes for the Home page. Only entries with ready: true appear on the published site; the others show while you work on it.
+// Client quotes for the Home page. Only entries with ready: true appear, so add the approved words and name first.
 // Add photo: 'image-name' for a portrait and rating: 5 for stars, but only when the client really gave them.
 export const quotes = [
   { ready: true, name: 'Kazi Fahmid Hasan', role: 'Asst. Manager, Business Development', org: 'Inovace Technologies', logo: 'l1', text: 'Their strategic guidance and investor-ready support helped us get selected for Accelerating Asia Cohort 11. They weren’t just advisors, they were true partners who understood what startups need to succeed.', result: '$100K secured', note: 'Tipsoi joined the Accelerating Asia 2025 Cohort after 3.5 months of work with Celesta.', href: '/case-studies/tipsoi/' },
@@ -127,19 +132,36 @@ export const articles = [
 ];
 
 // Set `file` to a path in /public (for example '/files/report.pdf') to turn "Request" into "Download".
+// SAMPLE RESOURCES: no files exist yet, so each button opens the contact form. Add a file path to turn it into a download.
 export const resources = [
-  { type: 'Report', title: '[Report title]', topic: '[Topic]', ext: 'PDF', file: null, featured: true, text: '[Two sentences on what the report covers and who should read it.]' },
-  { type: 'Report', title: '[Report title]', topic: '[Topic]', ext: 'PDF', file: null },
-  { type: 'Guide', title: '[Fundraising guide title]', topic: 'Fundraising', ext: 'PDF', file: null },
-  { type: 'Template', title: '[Financial model template title]', topic: 'Finance', ext: 'XLSX', file: null },
-  { type: 'Template', title: '[Process map template title]', topic: 'Operations', ext: 'XLSX', file: null },
+  { sample: true, type: 'Report', title: 'Bangladesh Startup Funding: What Founders Should Know', topic: 'Fundraising', ext: 'PDF', file: null, featured: true, text: 'An overview of recent startup investment in Bangladesh and what it means for founders planning a round. Written for founders, finance leads and early-stage investors.' },
+  { sample: true, type: 'Report', title: 'Digital Readiness in Growing Businesses', topic: 'Digital & AI', ext: 'PDF', file: null },
+  { sample: true, type: 'Guide', title: 'Prepare for Your First Investor Meeting', topic: 'Fundraising', ext: 'PDF', file: null },
+  { sample: true, type: 'Template', title: 'Three-Year Financial Model', topic: 'Finance', ext: 'XLSX', file: null },
+  { sample: true, type: 'Template', title: 'Business Process Map', topic: 'Operations', ext: 'XLSX', file: null },
 ];
+if (import.meta.env?.PROD && import.meta.env.SSR && (site.privacySample || team.some((t) => t.sampleBio) || resources.some((r) => r.sample))) console.warn('\n[Celesta] Sample team biographies, resources or privacy policy date are still in use. Update them in src/data/site.js before launch.\n');
 
+// SAMPLE EVENTS: topics fit Celesta's services, but the dates, times and places are not confirmed.
+// Replace them with real events and set sample to false (or remove the line) before launch.
 export const events = [
-  { slug: 'webinar', type: 'Webinar', title: '[Webinar title]', date: '[Date]', time: '[Time]', place: 'Online', img: 'pitch' },
-  { slug: 'roundtable', type: 'Roundtable', title: '[Roundtable title]', date: '[Date]', time: '[Time]', place: 'Dhaka', img: 'government' },
-  { slug: 'summit', type: 'Summit', title: '[Summit title]', date: '[Date]', time: '[Time]', place: '[Venue]', img: 'office' },
+  { slug: 'webinar', sample: true, type: 'Webinar', title: 'Build a Pitch Deck Investors Will Read', date: '20 January 2027', time: '4:00 PM – 5:00 PM', place: 'Online', img: 'pitch',
+    sub: 'Learn how to turn your idea, numbers and traction into a clear story for investors.',
+    about: 'Most investors decide quickly whether a deck deserves a closer look. This session walks through the structure they expect, the mistakes that lose their attention and the numbers to have ready before you send anything.',
+    learn: ['Put your slides in an order investors can follow', 'Show traction, even before you have revenue', 'Make a clear ask and explain how you will use the funds'],
+    agenda: [['4:00 PM', 'Welcome', 'Celesta advisory team'], ['4:05 PM', 'What investors look for in each slide', 'Fundraising session'], ['4:40 PM', 'Questions and discussion', 'Open to all guests']] },
+  { slug: 'roundtable', sample: true, type: 'Roundtable', title: 'Lower Operating Costs Without Slowing Growth', date: '2 February 2027', time: '3:00 PM – 5:00 PM', place: 'Gulshan, Dhaka', img: 'government',
+    sub: 'Compare practical ways to control costs with other business owners and finance leads.',
+    about: 'As a business grows, manual work and unclear processes start to cost more than they should. In this small group discussion, guests share what is working, what is not and where outsourcing or better systems can help.',
+    learn: ['Find the processes that cost you the most time', 'Decide what to keep in-house and what to outsource', 'Choose a few measures that show whether changes work'],
+    agenda: [['3:00 PM', 'Welcome and introductions', 'Celesta advisory team'], ['3:20 PM', 'Where operating costs hide', 'Group discussion'], ['4:10 PM', 'In-house, outsourced or automated', 'Group discussion'], ['4:45 PM', 'Next steps and networking', 'All guests']] },
+  { slug: 'summit', sample: true, type: 'Summit', title: 'Celesta Growth Summit 2027', date: '8 April 2027', time: '10:00 AM – 4:00 PM', place: 'Dhaka', img: 'office',
+    sub: 'A day for founders, business leaders and public institutions to plan their next stage of growth.',
+    about: 'The summit brings together the four groups Celesta works with: startups, growing businesses, enterprises and public institutions. Sessions cover funding, operations, digital change and research, with time to meet other guests between them.',
+    learn: ['Understand what funders and partners look for', 'See where digital and AI projects can save time', 'Use research to support bigger decisions'],
+    agenda: [['10:00 AM', 'Registration and welcome', 'Celesta advisory team'], ['10:30 AM', 'Getting ready for investment', 'Startups and growing businesses'], ['12:00 PM', 'Practical digital and AI projects', 'Enterprises'], ['1:00 PM', 'Lunch and networking', 'All guests'], ['2:00 PM', 'Research that supports better decisions', 'Government and development'], ['3:15 PM', 'Questions and discussion', 'Open to all guests']] },
 ];
+if (import.meta.env?.PROD && import.meta.env.SSR && events.some((e) => e.sample)) console.warn('\n[Celesta] The Events pages still show sample events. Update `events` in src/data/site.js before launch.\n');
 
 // Source: LightCastle Partners, Bangladesh Startup Investments Reports (2025 review and first half of 2025)
 export const market = {
