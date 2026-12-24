@@ -1,8 +1,8 @@
 ---
 import Btn from './Btn.astro'; import Img from './Img.astro'; import Icon from './Icon.astro'; import { site } from '../data/site.js';
-const { title = 'Ready to make your next decision with confidence?', sub = 'Book a 30-minute consultation directly on-site, or tell us about your project through Work With Celesta.', strip = false, first = ['Book a Consultation', '/book-a-consultation/'] } = Astro.props;
+const { title = 'Ready to make your next decision with confidence?', sub = 'Book a 30-minute consultation directly on-site, or tell us about your project through Work With Celesta.', strip = false, left = false, first = ['Book a Consultation', '/book-a-consultation/'] } = Astro.props;
 ---
-<section class="band cta dark" data-cta>
+<section class:list={["band cta dark", { left }]} data-cta>
   <div class="bg" data-parallax><Img n="table" sizes="100vw" /></div>
   <div class="mid"><h2 class="h1" data-split>{title}</h2><p class="lede">{sub}</p>
     <div class="row"><Btn href={first[1]} v="accent">{first[0]}</Btn>{first[1] !== '/work-with-celesta/' && <Btn href="/work-with-celesta/" v="light">Work With Celesta</Btn>}</div></div>

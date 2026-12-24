@@ -59,6 +59,9 @@ export const faqs = [
   ['Can I book online?', 'Yes. Choose a 30-minute consultation slot directly inside the website.'],
 ];
 
+// Outside advisors, as listed on celestaadvisory.com/about-us
+export const advisors = ['Mahmuda Islam', 'Farjad Ahmed', 'Tahmeed Abdullah', 'Anis Rahman', 'Md. Mubir Mahmud Chowdhury'];
+
 export const team = [
   { slug: 'radin-ahmed', name: 'Radin Ahmed', role: 'Chief Executive Officer', img: 'radin', linkedin: 'https://www.linkedin.com/in/radin-ahmed/',
     intro: 'Radin leads Celesta, a Dhaka-based advisory firm that helps startups, SMEs, enterprises and public institutions with strategy, finance, operations and digital change.',
