@@ -1,7 +1,7 @@
 ---
 import '@fontsource/poppins/latin-400.css'; import '@fontsource/poppins/latin-500.css'; import '@fontsource/work-sans/latin-400.css'; import '@fontsource/work-sans/latin-500.css';
 import '../styles/global.css';
-import { site, nav, segments } from '../data/site.js'; import Btn from '../components/Btn.astro'; import Icon from '../components/Icon.astro'; import Img from '../components/Img.astro'; import WhatsApp from '../components/WhatsApp.astro'; import Chat from '../components/Chat.astro'; import Footer from '../components/Footer.astro'; import { tools } from '../data/tools.js';
+import { site, nav, segments } from '../data/site.js'; import Btn from '../components/Btn.astro'; import Icon from '../components/Icon.astro'; import Img from '../components/Img.astro'; import WhatsApp from '../components/WhatsApp.astro'; import Chat from '../components/Chat.astro'; import Footer from '../components/Footer.astro'; import Splash from '../components/Splash.astro'; import { tools } from '../data/tools.js';
 const { title, desc, type = 'website', image = '/img/og.jpg', schema, noindex = false } = Astro.props;
 const path = Astro.url.pathname; const url = new URL(path, Astro.site); const full = title ? `${title} | Celesta` : 'Celesta | Clear, research-backed business advice';
 const cur = (h) => (h === '/' ? path === '/' : path.startsWith(h)) ? 'page' : undefined;
@@ -16,9 +16,10 @@ const drops = { '/services/': { label: 'services', all: 'All services', items: s
   <meta name="theme-color" content="#2A0F2C" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="sitemap" href="/sitemap.xml" />
   <meta property="og:type" content={type} /><meta property="og:title" content={full} /><meta property="og:description" content={desc} /><meta property="og:url" content={url.href} /><meta property="og:image" content={new URL(image, Astro.site).href} /><meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify(schema ? [org, schema] : org)} />
-  <script is:inline>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');setTimeout(function(){d.classList.add('shown')},2500)})(document.documentElement)</script>
+  <script is:inline>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');try{var s=sessionStorage;if(!s.getItem('seen')||/[?&]splash/.test(location.search))d.classList.add('has-splash');s.setItem('seen','1')}catch(e){}}setTimeout(function(){d.classList.add('shown');if(!window.__splashOut)d.classList.remove('has-splash')},d.classList.contains('has-splash')?6000:2500)})(document.documentElement)</script>
 </head>
 <body data-email={site.email} data-endpoint={site.formEndpoint}>
+  <Splash />
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head" data-head>
     <a class="logo" href="/" aria-label="Celesta home"><Img n="logo-white" eager alt="" /></a>

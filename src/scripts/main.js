@@ -10,5 +10,5 @@ initUi(); initCalc(); initForms(); initBooking(); initDash();
 
 // Motion and 3D load after the page is usable, and only for people who have not asked for reduced motion.
 if (document.documentElement.classList.contains('motion')) {
-  import('./motion.js').then((m) => m.initMotion()).catch(() => document.documentElement.classList.add('shown'));
+  import('./motion.js').then((m) => m.initMotion()).catch(() => { document.documentElement.classList.add('shown'); document.documentElement.classList.remove('has-splash'); });
 }

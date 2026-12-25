@@ -1,4 +1,4 @@
-import gsap from 'gsap'; import { ScrollTrigger } from 'gsap/ScrollTrigger'; import { SplitText } from 'gsap/SplitText'; import { Flip } from 'gsap/Flip'; import Lenis from 'lenis'; import 'lenis/dist/lenis.css';
+import gsap from 'gsap'; import { ScrollTrigger } from 'gsap/ScrollTrigger'; import { SplitText } from 'gsap/SplitText'; import { Flip } from 'gsap/Flip'; import Lenis from 'lenis'; import 'lenis/dist/lenis.css'; import { leaveSplash } from './splash.js';
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 gsap.defaults({ ease: 'power3.out', duration: 0.9 });
 const $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, fine = matchMedia('(pointer: fine)').matches;
@@ -10,6 +10,7 @@ export async function initMotion() {
   addEventListener('celesta:lock', (e) => (e.detail ? lenis.stop() : lenis.start()));
   scenes();
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+  await leaveSplash(lenis);
 
   // 1. Headlines rise line by line
   const late = root.classList.contains('shown'); // the safety timer already showed them

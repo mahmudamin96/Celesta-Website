@@ -1,0 +1,17 @@
+---
+// Welcome screen. Shown on the first page of a visit only (see the small script in Base.astro).
+// The intro is plain CSS so it starts before the main scripts load; motion.js plays the exit.
+const letters = [[0, 90], [90, 74], [164, 28], [192, 73], [265, 57], [322, 47], [369, 111]];
+const path = 'M-430 300C-120 330 250 233 438 43';
+---
+<div class="splash noprint" data-splash aria-hidden="true">
+  <svg class="splash-bg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#CC76BD" d="M0 0H100V100Q50 100 0 100Z" /><path fill="#2A0F2C" d="M0 0H100V100Q50 100 0 100Z" /></svg>
+  <div class="splash-glow"></div>
+  <div class="splash-stage"><div class="splash-logo"><div class="splash-art">
+    <svg class="splash-trail" viewBox="-440 -60 940 400" fill="none"><defs><linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="-430" y1="300" x2="438" y2="43"><stop stop-color="#CC76BD" stop-opacity="0" /><stop offset="1" stop-color="#CC76BD" /></linearGradient></defs><path d={path} pathLength="1" stroke="url(#trail)" stroke-width="5" stroke-linecap="round" /></svg>
+    {letters.map(([x, w], i) => <span class="splash-letter" style={`left:${x}px;width:${w}px;--i:${i}`}><i style={`background-position:-${x}px 0`}></i></span>)}
+    <span class="splash-ring"></span>
+    <img class="splash-arrow" src="/img/logo-arrow.webp" width="84" height="86" alt="" fetchpriority="high" style={`offset-path:path("${path}")`} />
+  </div></div><p class="splash-line">Clear advice for your next move.</p></div>
+</div>
+<script is:inline>(function(d){if(!d.classList.contains('has-splash'))return;var go=function(){d.classList.add('splash-go')},n=0,one=function(){if(++n===2)go()};['word','arrow'].forEach(function(k){var i=new Image();i.onload=one;i.src='/img/logo-'+k+'.webp'});setTimeout(go,1500)})(document.documentElement)</script>

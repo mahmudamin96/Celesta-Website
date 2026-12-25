@@ -44,11 +44,11 @@ export function initUi() {
 
   // Filters and search
   $$('[data-filters]').forEach((root) => {
-    const chips = $$('[data-f]', root), box = $('[data-items]', root), items = $$('[data-cat]', box), empty = $('[data-empty]', root), search = $('[data-search]', root);
+    const chips = $$('[data-f]', root), box = $('[data-items]', root), items = $$('[data-cat]', box), empty = $('[data-empty]', root), search = $('[data-search]', root), total = $('[data-total]', root);
     let f = 'all';
     const apply = () => {
       const q = (search?.value ?? '').trim().toLowerCase(); let n = 0;
-      const run = () => { items.forEach((el) => { const ok = (f === 'all' || el.dataset.cat === f) && (!q || el.textContent.toLowerCase().includes(q)); el.hidden = !ok; n += ok; }); if (empty) empty.hidden = n > 0; };
+      const run = () => { items.forEach((el) => { const ok = (f === 'all' || el.dataset.cat === f) && (!q || el.textContent.toLowerCase().includes(q)); el.hidden = !ok; n += ok; }); if (empty) empty.hidden = n > 0; if (total) total.textContent = n === 1 ? '1 result' : `${n} results`; box.dataset.on = q ? 'search' : f; };
       const flip = window.__celestaFlip; flip ? flip(items, run) : run();
     };
     chips.forEach((c) => c.addEventListener('click', () => { f = c.dataset.f; chips.forEach((x) => x.setAttribute('aria-pressed', x === c)); apply(); }));

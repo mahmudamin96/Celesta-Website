@@ -1,12 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro'; import Hero from '../../components/Hero.astro'; import Btn from '../../components/Btn.astro'; import Img from '../../components/Img.astro'; import Icon from '../../components/Icon.astro'; import Cta from '../../components/Cta.astro'; import InsightNav from '../../components/InsightNav.astro'; import Field from '../../components/Field.astro';
-import { articles } from '../../data/site.js'; const topics = ['Fundraising', 'Operations', 'Digital & AI', 'Research & Impact'];
+import { articles, cases, market, resources, team } from '../../data/site.js';
+const [lead, ...more] = [...articles].sort((a, b) => b.date.localeCompare(a.date));
+const by = (a) => team.find((t) => t.slug === a.author)?.name ?? 'Celesta';
+const day = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const kinds = [['all', 'Everything', articles.length + cases.length], ['article', 'Articles', articles.length], ['story', 'Client stories', cases.length]];
+const now = market.rows.find((r) => r.label === '2025'), rep = resources.find((r) => r.featured);
 ---
 <Base title="Insights" desc="Practical articles on fundraising, operations, digital change and research from Celesta advisors.">
-  <Hero img="pitch" pos="50% 30%" title="Insights to guide your next move" sub="Practical articles written by Celesta advisors."><InsightNav /></Hero>
-  <section class="band stack" data-filters><div class="head mid"><div class="chips scroll" role="group" aria-label="Filter by topic" style="max-width:none;display:flex">{['All topics', ...topics].map((t, i) => <button class="chip" data-f={i ? t : 'all'} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div><div class="field" style="min-width:280px"><label class="sr" for="q">Search insights</label><input id="q" type="search" placeholder="Search insights" data-search /></div></div>
-    <div class="grid" data-items>{articles.map((a) => <a class="feature light" href={`/insights/${a.slug}/`} data-cat={a.topic}><div class="shot"><Img n={a.img} /></div><div class="flow"><span class="small mag">{a.topic} · {a.read} min read</span><h2 class="h3">{a.title}</h2><p>{a.lede}</p><span class="link">Read Article <Icon n="go" s={16} /></span></div></a>)}</div>
-    <p class="form-msg" style="background:#fff" data-empty hidden>No articles match yet. Try another topic or a shorter search.</p></section>
+  <Hero img="office" pos="50% 40%" title="Insights to guide your next move" sub="Practical advice from Celesta, and the stories of clients who put it to work."></Hero>
+  <section class="band"><div class="hub"><InsightNav /><div class="stack"><div class="lib" data-filters>
+    <div class="head mid"><div class="chips scroll" role="group" aria-label="Filter by type">{kinds.map(([k, l, n], i) => <button class="chip" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}<span class="n">{n}</span></button>)}</div><div class="field find"><label class="sr" for="q">Search insights</label><Icon n="search" s={18} /><input id="q" type="search" placeholder="Search insights" data-search /></div></div>
+    <p class="sr" role="status" data-total></p>
+    <div class="grid lib-grid" data-items data-on="all">
+      <a class="lead-art dark" href={`/insights/${lead.slug}/`} data-cat="article"><div class="shot"><Img n={lead.img} eager sizes="(max-width:820px) 100vw, 960px" /></div><div class="in"><span class="row"><span class="pill">Latest</span><span class="small">{lead.topic} · {lead.read} min read</span></span><h2 class="h2">{lead.title}</h2><p>{lead.lede}</p><span class="by"><span class="small">By {by(lead)} · <time datetime={lead.date}>{day(lead.date)}</time></span><span class="dot pink"><Icon n="go" /></span></span></div></a>
+      {more.map((a) => <a class="pic" href={`/insights/${a.slug}/`} data-cat="article"><div class="shot"><Img n={a.img} sizes="(max-width:820px) 100vw, 480px" /></div><div class="in"><span class="small mag">{a.topic} · {a.read} min read</span><h2 class="h4">{a.title}</h2><p class="small">{a.lede}</p><span class="foot small">By {by(a)} · {day(a.date)}</span></div></a>)}
+      {cases.map((c) => <a class="pic" href={`/case-studies/${c.slug}/`} data-cat="story"><div class="shot"><Img n={c.img} /></div><div class="in"><span class="small mag">Client story · {c.client}</span><h2 class="h4">{c.title}</h2><p class="small">{c.sub}</p><span class="foot"><b class="h4">{c.figure}</b><span class="small">{c.service}</span></span></div></a>)}
+    </div>
+    <p class="form-msg" style="background:#fff" data-empty hidden>Nothing matches yet. Try a shorter search or choose Everything.</p></div>
+    <div class="grid g2 picks" data-stagger><a class="pick plum dark" href="/insights/market-dashboard/"><span class="small">Market Dashboard</span><div><p class="num" data-count={now.funding} data-pre="$" data-post="M">${now.funding}M</p><p>Startup funding in Bangladesh, 2025</p></div><span class="link">See the numbers <Icon n="go" s={16} /></span></a>
+      <a class="pick lav" href="/insights/resources/"><span class="small mag">Resources & Downloads</span><div><h2 class="h3">{rep.title}</h2><p>{rep.text}</p></div><span class="link">Browse Resources <Icon n="go" s={16} /></span></a></div></div></div></section>
   <section class="band lav2 tight"><form class="split form" style="align-items:end" data-form="Newsletter" novalidate><h2 class="h3">Get new insights by email once a month</h2><div class="flow" style="justify-items:stretch"><div class="subs"><Field id="email" label="Email" type="email" ph="name@company.com" auto="email" /><Btn type="submit">Subscribe</Btn></div><p class="form-msg" role="status"></p></div></form></section>
   <Cta />
 </Base>

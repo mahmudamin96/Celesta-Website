@@ -1,4 +1,8 @@
 ---
-const p = Astro.url.pathname; const L = [['Insights', '/insights/'], ['Resources & Downloads', '/insights/resources/'], ['Interactive Market Dashboard', '/insights/market-dashboard/']];
+// Left-side menu shared by the three Insights pages. Sticks on desktop, sits above the content on smaller screens.
+import Icon from './Icon.astro';
+const p = Astro.url.pathname;
+const L = [['Articles & Stories', 'Advice and client results', '/insights/', 'doc'], ['Resources & Downloads', 'Guides and templates', '/insights/resources/', 'load'], ['Market Dashboard', 'Funding in Bangladesh', '/insights/market-dashboard/', 'chart']];
 ---
-<nav class="chips" aria-label="Insights sections" data-hero-in>{L.map(([l, h]) => <a class="chip" href={h} aria-current={p === h ? 'page' : undefined}>{l}</a>)}</nav>
+<div class="hub-side noprint"><nav class="hub-nav" aria-labelledby="hub-t"><h2 class="small mag" id="hub-t">Browse Insights</h2><ul>{L.map(([l, d, h, i]) => <li><a href={h} aria-current={p === h ? 'page' : undefined}><span class="dot"><Icon n={i} s={20} /></span><span><b>{l}</b><span class="small">{d}</span></span></a></li>)}</ul></nav>
+<a class="hub-tool" href="/tools/runway/"><span class="dot white"><Icon n="clock" s={20} /></span><span><b class="h4">How long will your cash last?</b><span class="small">Check your runway in a minute with our free calculator.</span></span><span class="link">Try the Calculator <Icon n="go" s={16} /></span></a></div>
