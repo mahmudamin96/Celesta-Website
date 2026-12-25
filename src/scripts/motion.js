@@ -34,7 +34,6 @@ export async function initMotion() {
   // About page: the story lights up as you read, the paired cards meet, the portrait opens and its mark turns with the scroll
   $$('[data-read]').forEach((el) => SplitText.create(el, { type: 'words', onSplit: (s) => gsap.from(s.words, { opacity: 0.22, stagger: 0.05, duration: 0.2, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 55%', scrub: 0.4 } }) }));
   gsap.matchMedia().add('(min-width: 821px)', () => { $$('[data-duo]').forEach((g) => gsap.from(g.children, { x: (i) => (i ? 90 : -90), rotation: (i) => (i ? 2.5 : -2.5), ease: 'none', scrollTrigger: { trigger: g, start: 'top 95%', end: 'top 55%', scrub: 0.5 } })); });
-  $$('[data-open]').forEach((el) => gsap.from(el, { clipPath: 'inset(18% 14% 18% 14% round 32px)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 35%', scrub: 0.5 } }));
   $$('[data-turn]').forEach((el) => gsap.fromTo(el, { rotation: -60 }, { rotation: 40, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 } }));
 
   // Client quotes: words rise line by line when a slide opens
